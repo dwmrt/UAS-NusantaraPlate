@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+  <!-- Ubin motif ikon garis kuliner Nusantara. Setiap ikon berada di dalam ubin agar sambungan antar-ubin rapi. -->
+  <g fill="none" stroke="#B85D3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Mangkuk soto berasap -->
+    <g transform="translate(64 64) rotate(-12) scale(1.2)">
+      <path d="M-26 -2H26A26 22 0 0 1 -26 -2Z"/>
+      <path d="M-9 20L-11 25H11L9 20"/>
+      <path d="M16 6Q14 12 8 15"/>
+      <path d="M-10 -9c-4 -4 4 -7 0 -11s4 -7 0 -11"/>
+      <path d="M0 -9c-4 -4 4 -7 0 -11s4 -7 0 -11"/>
+      <path d="M10 -9c-4 -4 4 -7 0 -11s4 -7 0 -11"/>
+    </g>
+
+    <!-- Cabai -->
+    <g transform="translate(190 44) rotate(22) scale(1.2)">
+      <path d="M-24 14C-8 15 10 6 16 -9C18 -15 12 -18 8 -12C3 -2 -9 8 -24 10Z"/>
+      <path d="M13 -13C15 -19 19 -22 24 -21"/>
+      <path d="M-6 8Q2 5 7 -1"/>
+    </g>
+
+    <!-- Ketupat -->
+    <g transform="translate(300 96) rotate(10) scale(1.2)">
+      <path d="M0 -22L22 2L0 26L-22 2Z"/>
+      <path d="M-11 -10L11 14M11 -10L-11 14"/>
+      <path d="M0 -22C4 -28 10 -29 15 -33"/>
+      <path d="M0 -22C-2 -29 -8 -31 -12 -35"/>
+    </g>
+
+    <!-- Tusuk sate -->
+    <g transform="translate(116 178) rotate(-32) scale(1.2)">
+      <path d="M-32 0H-21M-9 0H-5M7 0H11M23 0H32"/>
+      <rect x="-21" y="-7" width="12" height="14" rx="3"/>
+      <rect x="-5" y="-7" width="12" height="14" rx="3"/>
+      <rect x="11" y="-7" width="12" height="14" rx="3"/>
+    </g>
+
+    <!-- Cobek dan ulekan -->
+    <g transform="translate(248 184) rotate(8) scale(1.2)">
+      <path d="M-27 4H27C25 16 14 21 0 21C-14 21 -25 16 -27 4Z"/>
+      <path d="M-18 21L-20 25M18 21L20 25"/>
+      <rect x="-4.5" y="-26" width="9" height="26" rx="4.5" transform="translate(10 -2) rotate(38)"/>
+    </g>
+
+    <!-- Sendok dan garpu -->
+    <g transform="translate(62 296) rotate(14) scale(1.2)">
+      <ellipse cx="-9" cy="-14" rx="6" ry="9"/>
+      <path d="M-9 -5V26"/>
+      <path d="M5 -24V-12M11 -24V-12M17 -24V-12"/>
+      <path d="M5 -12Q5 -6 11 -6Q17 -6 17 -12"/>
+      <path d="M11 -6V26"/>
+    </g>
+
+    <!-- Tumpeng -->
+    <g transform="translate(182 300) rotate(-6) scale(1.2)">
+      <ellipse cx="0" cy="18" rx="29" ry="6"/>
+      <path d="M-19 16Q-7 -22 0 -24Q7 -22 19 16"/>
+      <path d="M-12 4Q0 9 12 4"/>
+      <path d="M-24 14Q-26 10 -22 9M24 14Q26 10 22 9"/>
+    </g>
+
+    <!-- Telur ceplok -->
+    <g transform="translate(304 284) rotate(12) scale(1.2)">
+      <path d="M-20 -6C-24 -20 -6 -26 2 -20C10 -28 26 -20 22 -6C28 6 16 22 2 18C-10 26 -26 14 -20 -6Z"/>
+      <circle cx="0" cy="-1" r="8"/>
+      <path d="M-4 -4Q-3 -6 0 -6"/>
+    </g>
+  </g>
+</svg>
