@@ -102,3 +102,47 @@ function status_badge(string $status): string
     $label = ['publish' => 'Tayang', 'pending' => 'Menunggu', 'aktif' => 'Aktif', 'nonaktif' => 'Nonaktif'][$status] ?? $status;
     return '<span class="badge badge-status-' . e($status) . '">' . e($label) . '</span>';
 }
+
+/** Pemilih foto profil bulat dengan tombol pensil dan menu dropdown (terintegrasi cropper). */
+function avatar_picker(?string $fotoFile, string $nama, array $errors, bool $allowDelete = false): string
+{
+    $hasPhoto = $fotoFile && is_file(UPLOAD_PATH . '/profil/' . $fotoFile);
+    $src = avatar_src($fotoFile, $nama);
+    $placeholder = avatar_src(null, $nama ?: 'N P');
+    ob_start(); ?>
+    <div class="avatar-picker d-flex align-items-center gap-3 flex-wrap" data-avatar-picker>
+      <div class="dropdown">
+        <button type="button" class="avatar-trigger" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Ubah foto profil">
+          <img id="fotoPreview" src="<?= e($src) ?>" data-placeholder="<?= e($placeholder) ?>" class="avatar-lg avatar-trigger-img" alt="Foto profil" width="112" height="112">
+          <span class="avatar-edit-badge" aria-hidden="true"><i class="fa-solid fa-pen"></i></span>
+        </button>
+        <ul class="dropdown-menu avatar-menu shadow-sm">
+          <li>
+            <button type="button" class="dropdown-item" data-avatar-pick>
+              <i class="fa-regular fa-image fa-fw" aria-hidden="true"></i>Pilih dari galeri
+            </button>
+          </li>
+          <li>
+            <button type="button" class="dropdown-item d-none" data-avatar-recrop>
+              <i class="fa-solid fa-crop-simple fa-fw" aria-hidden="true"></i>Atur ulang crop
+            </button>
+          </li>
+          <li>
+            <button type="button" class="dropdown-item avatar-menu-danger<?= $hasPhoto ? '' : ' d-none' ?>" data-avatar-remove>
+              <i class="fa-regular fa-trash-can fa-fw" aria-hidden="true"></i>Hapus foto profil
+            </button>
+          </li>
+        </ul>
+      </div>
+      <div class="avatar-picker-info">
+        <p class="mb-1 text-muted-np">Klik foto atau ikon pensil untuk mengganti foto profil.</p>
+        <p class="mb-0 small text-muted-np">(JPG/PNG, maks. 2 MB)</p>
+      </div>
+    </div>
+    <input class="visually-hidden<?= invalid($errors, 'foto') ?>" id="foto" name="foto" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-preview="#fotoPreview" data-crop="avatar">
+    <?php if ($allowDelete): ?>
+      <input type="hidden" id="hapus_foto" name="hapus_foto" value="0">
+    <?php endif; ?>
+    <?= field_error($errors, 'foto') ?>
+    <?php return ob_get_clean();
+}

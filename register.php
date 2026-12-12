@@ -92,14 +92,8 @@ require __DIR__ . '/includes/header.php';
               </div>
               <div class="col-12"><h2 class="form-section-title">Foto &amp; verifikasi</h2></div>
               <div class="col-12 field">
-                <label class="form-label" for="foto">Foto profil <span class="fw-normal text-muted-np">(opsional)</span></label>
-                <div class="d-flex gap-3 align-items-center">
-                  <img id="fotoPreview" class="photo-preview" src="<?= e(avatar_src(null, $d['nama'] ?: 'N P')) ?>" alt="Pratinjau foto profil" width="96" height="96">
-                  <div class="flex-fill">
-                    <input class="form-control<?= invalid($errors, 'foto') ?>" id="foto" name="foto" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-preview="#fotoPreview">
-                    <?= field_error($errors, 'foto') ?>
-                  </div>
-                </div>
+                <span class="form-label d-block">Foto profil <span class="fw-normal text-muted-np">(opsional)</span></span>
+                <?= avatar_picker(null, $d['nama'] ?: 'N P', $errors, false) ?>
               </div>
               <div class="col-12 field">
                 <?= captcha_field($errors) ?>

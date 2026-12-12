@@ -279,6 +279,33 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible { outline: 2px soli
 .modal-content { border: 1px solid var(--krem); border-radius: 16px; }
 .lightbox-img { width: 100%; height: auto; max-height: 70vh; object-fit: contain; display: block; background: var(--mori); border-radius: 12px; }
 
+/* Crop & pemilih foto profil */
+.avatar-trigger { position: relative; padding: 0; border: 0; background: transparent; border-radius: 50%; display: block; line-height: 0; }
+.avatar-trigger-img { border: 2px solid var(--sogan); outline: 0; transition: filter .2s; }
+.avatar-trigger:hover .avatar-trigger-img { filter: brightness(.95); }
+.avatar-edit-badge {
+  position: absolute; right: 2px; bottom: 2px; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--sogan); color: #fff; border: 3px solid var(--putih);
+  display: grid; place-items: center; font-size: .85rem; transition: background-color .2s;
+}
+.avatar-trigger:hover .avatar-edit-badge { background: var(--sogan-dark); }
+.avatar-menu { min-width: 215px; padding: .45rem; border-radius: 14px; border: 1px solid var(--krem); margin-top: .5rem !important; }
+.avatar-menu .dropdown-item { display: flex; align-items: center; gap: .65rem; padding: .6rem .85rem; border-radius: 10px; font-size: .95rem; color: var(--nila); }
+.avatar-menu .dropdown-item:hover, .avatar-menu .dropdown-item:focus { background: var(--mori); color: var(--nila); }
+.avatar-menu .avatar-menu-danger { color: #9E2A2B; }
+.avatar-menu .avatar-menu-danger:hover, .avatar-menu .avatar-menu-danger:focus { background: #FDF2F2; color: #842029; }
+.avatar-picker-info { max-width: 20rem; }
+.cropper-stage {
+  position: relative; width: min(320px, 100%); aspect-ratio: 1/1; margin: 0 auto;
+  border-radius: 14px; overflow: hidden; background: var(--nila); border: 1px solid var(--krem);
+  touch-action: none; user-select: none; cursor: grab;
+}
+.cropper-stage.is-dragging { cursor: grabbing; }
+.cropper-stage canvas { display: block; width: 100%; height: 100%; }
+.cropper-stage:focus-visible { outline: 2px solid var(--sogan); outline-offset: 3px; }
+.cropper-zoom { accent-color: var(--sogan); }
+.cropper-hint { font-size: .84rem; color: var(--abu-nila); }
+
 /* Peta rasa */
 .region-card { background: var(--putih); border: 1px solid var(--krem); border-radius: var(--radius); padding: 1.25rem; height: 100%; }
 .region-bar { height: 8px; background: var(--mori); border-radius: 99px; overflow: hidden; border: 1px solid var(--krem); }

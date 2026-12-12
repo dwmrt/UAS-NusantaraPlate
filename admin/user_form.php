@@ -41,6 +41,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             delete_upload($foto, 'profil');
             $foto = $baru;
         }
+        if (!empty($_POST['hapus_foto']) && !$up['present']) {
+            delete_upload($foto, 'profil');
+            $foto = null;
+        }
         $vals = [$d['nama'], $d['username'], $d['alamat'], $d['telp'], $d['email'], $d['role'], $d['status'], $foto];
         if ($u) {
             $db->prepare('UPDATE users SET nama=?, username=?, alamat=?, telp=?, email=?, role=?, status=?, foto=? WHERE id=?')->execute([...$vals, $id]);
@@ -118,14 +122,8 @@ require ROOT_PATH . '/includes/panel_header.php';
       <?= field_error($errors, 'password2') ?>
     </div>
     <div class="col-12 field">
-      <label class="form-label" for="foto">Foto profil <span class="fw-normal text-muted-np">(opsional)</span></label>
-      <div class="d-flex gap-3 align-items-center">
-        <img id="fotoPreview" class="photo-preview" src="<?= e(avatar_src($u['foto'] ?? null, $d['nama'] ?: 'N P')) ?>" alt="Pratinjau foto" width="96" height="96">
-        <div class="flex-fill">
-          <input class="form-control<?= invalid($errors, 'foto') ?>" id="foto" name="foto" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-preview="#fotoPreview">
-          <?= field_error($errors, 'foto') ?>
-        </div>
-      </div>
+      <span class="form-label d-block">Foto profil <span class="fw-normal text-muted-np">(opsional)</span></span>
+      <?= avatar_picker($u['foto'] ?? null, $d['nama'] ?: 'N P', $errors, (bool)$u) ?>
     </div>
     <div class="col-12 d-flex gap-2">
       <button class="btn btn-accent" type="submit"><?= $u ? 'Simpan Perubahan' : 'Tambah User' ?></button>

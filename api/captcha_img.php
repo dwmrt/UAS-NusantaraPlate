@@ -1,8 +1,5 @@
 <?php
-/**
- * Gambar captcha: huruf dan angka yang diputar, digeser, lalu seluruh gambar dibengkokkan bergelombang.
- * ?baru=1 membuat kode baru (dipakai tombol "Ganti Kode"). Butuh ekstensi GD dengan FreeType.
- */
+
 require __DIR__ . '/../includes/init.php';
 
 if (!empty($_GET['baru']) || empty($_SESSION['captcha_display'])) {

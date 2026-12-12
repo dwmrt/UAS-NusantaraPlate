@@ -44,7 +44,7 @@
     return '';
   }
 
-  document.querySelectorAll('input[type=file][data-preview]').forEach(input => {
+  document.querySelectorAll('input[type=file][data-preview]:not([data-crop])').forEach(input => {
     input.addEventListener('change', () => {
       const msg = checkFile(input);
       setError(input, msg);
@@ -56,6 +56,392 @@
       }
     });
   });
+
+  /* ---------------- Crop foto profil (1:1 bulat) ---------------- */
+  const avatarInputs = document.querySelectorAll('input[type=file][data-crop="avatar"]');
+  if (avatarInputs.length) {
+    const MAX_RAW_BYTES = 15 * 1024 * 1024;
+    const OUT_SIZE = 512;
+    const modalEl = document.createElement('div');
+    modalEl.className = 'modal fade';
+    modalEl.id = 'avatarCropModal';
+    modalEl.tabIndex = -1;
+    modalEl.setAttribute('aria-labelledby', 'avatarCropTitle');
+    modalEl.setAttribute('aria-hidden', 'true');
+    modalEl.innerHTML =
+      '<div class="modal-dialog modal-dialog-centered">' +
+        '<div class="modal-content">' +
+          '<div class="modal-header">' +
+            '<h2 class="modal-title h5" id="avatarCropTitle">Sesuaikan foto profil</h2>' +
+            '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>' +
+          '</div>' +
+          '<div class="modal-body">' +
+            '<div class="cropper-stage" tabindex="0" role="application" aria-label="Area geser foto profil. Gunakan seret atau tombol panah untuk mengatur posisi.">' +
+              '<canvas width="320" height="320"></canvas>' +
+            '</div>' +
+            '<p class="cropper-hint text-center mt-2 mb-3">Geser foto untuk mengatur posisi, gunakan penggeser atau gulir untuk memperbesar.</p>' +
+            '<div class="d-flex align-items-center gap-2 mb-3">' +
+              '<button type="button" class="btn btn-sm btn-outline-np btn-icon" data-crop-zoom="-0.15" aria-label="Perkecil"><i class="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i></button>' +
+              '<input type="range" class="form-range cropper-zoom flex-fill" min="1" max="3" step="0.01" value="1" aria-label="Perbesaran foto">' +
+              '<button type="button" class="btn btn-sm btn-outline-np btn-icon" data-crop-zoom="0.15" aria-label="Perbesar"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></button>' +
+            '</div>' +
+            '<div class="d-flex justify-content-center gap-2">' +
+              '<button type="button" class="btn btn-sm btn-outline-np" data-crop-rotate><i class="fa-solid fa-rotate-right me-1" aria-hidden="true"></i>Putar 90°</button>' +
+              '<button type="button" class="btn btn-sm btn-outline-np" data-crop-reset><i class="fa-solid fa-arrows-to-dot me-1" aria-hidden="true"></i>Reset</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="modal-footer">' +
+            '<button type="button" class="btn btn-outline-np" data-bs-dismiss="modal">Batal</button>' +
+            '<button type="button" class="btn btn-accent" data-crop-apply>Terapkan Foto</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(modalEl);
+
+    const stage = modalEl.querySelector('.cropper-stage');
+    const canvas = modalEl.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    const zoomRange = modalEl.querySelector('.cropper-zoom');
+    const applyBtn = modalEl.querySelector('[data-crop-apply]');
+    const modal = window.bootstrap && bootstrap.Modal ? new bootstrap.Modal(modalEl) : null;
+
+    const st = {
+      input: null, img: null, rawFile: null, rawUrl: null,
+      zoom: 1, ox: 0, oy: 0, rot: 0, dragging: false, applied: false,
+      startX: 0, startY: 0, startOx: 0, startOy: 0, pointerId: null,
+      savedMap: new WeakMap(),
+    };
+
+    const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+    const stageSize = () => Math.max(200, Math.round(stage.clientWidth || 320));
+    const effDims = () => {
+      if (!st.img) return [1, 1];
+      return st.rot % 180 === 0
+        ? [st.img.naturalWidth, st.img.naturalHeight]
+        : [st.img.naturalHeight, st.img.naturalWidth];
+    };
+    const baseScale = () => {
+      const s = stageSize();
+      const [w, h] = effDims();
+      return Math.max(s / w, s / h);
+    };
+    const clampOffset = () => {
+      if (!st.img) return;
+      const s = stageSize();
+      const [w, h] = effDims();
+      const sc = baseScale() * st.zoom;
+      const maxX = Math.max(0, (w * sc - s) / 2);
+      const maxY = Math.max(0, (h * sc - s) / 2);
+      st.ox = clamp(st.ox, -maxX, maxX);
+      st.oy = clamp(st.oy, -maxY, maxY);
+    };
+    const draw = () => {
+      if (!st.img) return;
+      const s = stageSize();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (canvas.width !== Math.round(s * dpr) || canvas.height !== Math.round(s * dpr)) {
+        canvas.width = Math.round(s * dpr);
+        canvas.height = Math.round(s * dpr);
+      }
+      clampOffset();
+      const sc = baseScale() * st.zoom;
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.fillStyle = '#1C2536';
+      ctx.fillRect(0, 0, s, s);
+
+      ctx.save();
+      ctx.translate(s / 2 + st.ox, s / 2 + st.oy);
+      ctx.rotate(st.rot * Math.PI / 180);
+      ctx.scale(sc, sc);
+      ctx.drawImage(st.img, -st.img.naturalWidth / 2, -st.img.naturalHeight / 2);
+      ctx.restore();
+
+      // Masker gelap di luar lingkaran avatar agar posisi wajah terlihat jelas
+      const r = s / 2 - 4;
+      ctx.save();
+      ctx.fillStyle = 'rgba(28, 37, 54, 0.56)';
+      ctx.beginPath();
+      ctx.rect(0, 0, s, s);
+      ctx.arc(s / 2, s / 2, r, 0, Math.PI * 2, true);
+      ctx.fill('evenodd');
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(s / 2, s / 2, r, 0, Math.PI * 2);
+      ctx.stroke();
+
+      if (st.dragging) {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(s / 3, 0); ctx.lineTo(s / 3, s);
+        ctx.moveTo(2 * s / 3, 0); ctx.lineTo(2 * s / 3, s);
+        ctx.moveTo(0, s / 3); ctx.lineTo(s, s / 3);
+        ctx.moveTo(0, 2 * s / 3); ctx.lineTo(s, 2 * s / 3);
+        ctx.stroke();
+      }
+      ctx.restore();
+      ctx.restore();
+    };
+    const setZoom = next => {
+      const prev = st.zoom;
+      st.zoom = clamp(next, 1, 3);
+      st.ox *= st.zoom / prev;
+      st.oy *= st.zoom / prev;
+      zoomRange.value = st.zoom.toFixed(2);
+      draw();
+    };
+    const resetView = () => {
+      st.zoom = 1; st.ox = 0; st.oy = 0; st.rot = 0;
+      zoomRange.value = '1';
+      draw();
+    };
+
+    stage.addEventListener('pointerdown', e => {
+      if (!st.img) return;
+      st.dragging = true;
+      st.pointerId = e.pointerId;
+      st.startX = e.clientX;
+      st.startY = e.clientY;
+      st.startOx = st.ox;
+      st.startOy = st.oy;
+      stage.classList.add('is-dragging');
+      stage.setPointerCapture(e.pointerId);
+      draw();
+    });
+    stage.addEventListener('pointermove', e => {
+      if (!st.dragging || e.pointerId !== st.pointerId) return;
+      st.ox = st.startOx + (e.clientX - st.startX);
+      st.oy = st.startOy + (e.clientY - st.startY);
+      draw();
+    });
+    const endDrag = e => {
+      if (!st.dragging || (e && e.pointerId !== st.pointerId)) return;
+      st.dragging = false;
+      stage.classList.remove('is-dragging');
+      draw();
+    };
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+    stage.addEventListener('wheel', e => {
+      if (!st.img) return;
+      e.preventDefault();
+      setZoom(st.zoom + (e.deltaY < 0 ? 0.12 : -0.12));
+    }, { passive: false });
+    stage.addEventListener('keydown', e => {
+      if (!st.img) return;
+      const step = e.shiftKey ? 20 : 6;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); st.ox -= step; draw(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); st.ox += step; draw(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); st.oy -= step; draw(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); st.oy += step; draw(); }
+      else if (e.key === '+' || e.key === '=') { e.preventDefault(); setZoom(st.zoom + 0.15); }
+      else if (e.key === '-') { e.preventDefault(); setZoom(st.zoom - 0.15); }
+    });
+
+    zoomRange.addEventListener('input', () => setZoom(parseFloat(zoomRange.value)));
+    modalEl.querySelectorAll('[data-crop-zoom]').forEach(btn => {
+      btn.addEventListener('click', () => setZoom(st.zoom + parseFloat(btn.dataset.cropZoom)));
+    });
+    modalEl.querySelector('[data-crop-rotate]').addEventListener('click', () => {
+      st.rot = (st.rot + 90) % 360;
+      const tmp = st.ox; st.ox = -st.oy; st.oy = tmp;
+      draw();
+    });
+    modalEl.querySelector('[data-crop-reset]').addEventListener('click', resetView);
+    modalEl.addEventListener('shown.bs.modal', draw);
+    window.addEventListener('resize', () => { if (modalEl.classList.contains('show')) draw(); });
+
+    const setFileOnInput = (input, file) => {
+      const dt = new DataTransfer();
+      if (file) dt.items.add(file);
+      input.files = dt.files;
+    };
+
+    modalEl.addEventListener('hidden.bs.modal', () => {
+      if (st.rawUrl) { URL.revokeObjectURL(st.rawUrl); st.rawUrl = null; }
+      if (!st.applied && st.input) {
+        const prev = st.savedMap.get(st.input);
+        if (prev && prev.croppedFile) setFileOnInput(st.input, prev.croppedFile);
+        else st.input.value = '';
+      }
+      st.img = null;
+      st.dragging = false;
+      stage.classList.remove('is-dragging');
+    });
+
+    const openCropper = (input, rawFile, initState) => {
+      if (st.rawUrl) URL.revokeObjectURL(st.rawUrl);
+      st.input = input;
+      st.rawFile = rawFile;
+      st.applied = false;
+      st.rawUrl = URL.createObjectURL(rawFile);
+      const img = new Image();
+      img.onload = () => {
+        st.img = img;
+        st.zoom = initState ? initState.zoom : 1;
+        st.ox = initState ? initState.ox : 0;
+        st.oy = initState ? initState.oy : 0;
+        st.rot = initState ? initState.rot : 0;
+        zoomRange.value = st.zoom.toFixed(2);
+        if (modal) modal.show();
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(st.rawUrl);
+        st.rawUrl = null;
+        setError(input, 'File gambar tidak dapat dibaca. Pilih foto JPG atau PNG lain.');
+        input.value = '';
+      };
+      img.src = st.rawUrl;
+    };
+
+    applyBtn.addEventListener('click', () => {
+      if (!st.img || !st.input) return;
+      applyBtn.disabled = true;
+      const s = stageSize();
+      const ratio = OUT_SIZE / s;
+      const sc = baseScale() * st.zoom;
+
+      const out = document.createElement('canvas');
+      out.width = OUT_SIZE;
+      out.height = OUT_SIZE;
+      const octx = out.getContext('2d');
+      const isPng = st.rawFile && st.rawFile.type === 'image/png';
+      if (!isPng) {
+        octx.fillStyle = '#FFFFFF';
+        octx.fillRect(0, 0, OUT_SIZE, OUT_SIZE);
+      }
+      octx.translate(OUT_SIZE / 2 + st.ox * ratio, OUT_SIZE / 2 + st.oy * ratio);
+      octx.rotate(st.rot * Math.PI / 180);
+      octx.scale(sc * ratio, sc * ratio);
+      octx.drawImage(st.img, -st.img.naturalWidth / 2, -st.img.naturalHeight / 2);
+
+      const finish = (blob, mime, ext) => {
+        applyBtn.disabled = false;
+        if (!blob) {
+          setError(st.input, 'Gagal memproses foto. Silakan coba lagi.');
+          if (modal) modal.hide();
+          return;
+        }
+        const base = (st.rawFile.name || 'profil').replace(/\.[^.]+$/, '').replace(/[^\w-]+/g, '_').slice(0, 40) || 'profil';
+        const croppedFile = new File([blob], base + '.' + ext, { type: mime, lastModified: Date.now() });
+        setFileOnInput(st.input, croppedFile);
+        setError(st.input, checkFile(st.input));
+
+        const prev = st.savedMap.get(st.input);
+        if (prev && prev.previewUrl) URL.revokeObjectURL(prev.previewUrl);
+        const previewUrl = URL.createObjectURL(croppedFile);
+        const previewImg = document.querySelector(st.input.dataset.preview);
+        if (previewImg) {
+          previewImg.src = previewUrl;
+          previewImg.classList.remove('d-none');
+        }
+        const hapusInput = document.getElementById('hapus_foto');
+        if (hapusInput) {
+          if (hapusInput.type === 'checkbox') hapusInput.checked = false;
+          else hapusInput.value = '0';
+        }
+
+        const saved = {
+          rawFile: st.rawFile,
+          croppedFile,
+          previewUrl,
+          view: { zoom: st.zoom, ox: st.ox, oy: st.oy, rot: st.rot },
+          recropBtn: prev ? prev.recropBtn : null,
+          removeBtn: prev ? prev.removeBtn : null,
+        };
+        if (saved.recropBtn) saved.recropBtn.classList.remove('d-none');
+        if (saved.removeBtn) saved.removeBtn.classList.remove('d-none');
+        st.savedMap.set(st.input, saved);
+        st.applied = true;
+        if (modal) modal.hide();
+      };
+
+      const exportJpeg = () => {
+        if (isPng) {
+          const flat = document.createElement('canvas');
+          flat.width = OUT_SIZE;
+          flat.height = OUT_SIZE;
+          const fctx = flat.getContext('2d');
+          fctx.fillStyle = '#FFFFFF';
+          fctx.fillRect(0, 0, OUT_SIZE, OUT_SIZE);
+          fctx.drawImage(out, 0, 0);
+          flat.toBlob(b => finish(b, 'image/jpeg', 'jpg'), 'image/jpeg', 0.92);
+          return;
+        }
+        out.toBlob(b => finish(b, 'image/jpeg', 'jpg'), 'image/jpeg', 0.92);
+      };
+      if (isPng) {
+        out.toBlob(b => {
+          if (b && b.size <= MAX_BYTES) finish(b, 'image/png', 'png');
+          else exportJpeg();
+        }, 'image/png');
+      } else {
+        exportJpeg();
+      }
+    });
+
+    avatarInputs.forEach(input => {
+      const scope = input.closest('.field') || input.parentElement;
+      const picker = scope ? scope.querySelector('[data-avatar-picker]') : null;
+      const pickBtn = picker ? picker.querySelector('[data-avatar-pick]') : null;
+      const recropBtn = picker ? picker.querySelector('[data-avatar-recrop]') : null;
+      const removeBtn = picker ? picker.querySelector('[data-avatar-remove]') : null;
+
+      st.savedMap.set(input, { rawFile: null, croppedFile: null, previewUrl: null, view: null, recropBtn, removeBtn });
+
+      if (pickBtn) {
+        pickBtn.addEventListener('click', () => input.click());
+      }
+      if (recropBtn) {
+        recropBtn.addEventListener('click', () => {
+          const saved = st.savedMap.get(input);
+          if (saved && saved.rawFile) openCropper(input, saved.rawFile, saved.view);
+        });
+      }
+      if (removeBtn) {
+        removeBtn.addEventListener('click', () => {
+          const saved = st.savedMap.get(input);
+          if (saved && saved.previewUrl) URL.revokeObjectURL(saved.previewUrl);
+          input.value = '';
+          setError(input, '');
+          const previewImg = document.querySelector(input.dataset.preview);
+          if (previewImg && previewImg.dataset.placeholder) {
+            previewImg.src = previewImg.dataset.placeholder;
+          }
+          const hapusInput = document.getElementById('hapus_foto');
+          if (hapusInput) {
+            if (hapusInput.type === 'checkbox') hapusInput.checked = true;
+            else hapusInput.value = '1';
+          }
+          if (recropBtn) recropBtn.classList.add('d-none');
+          removeBtn.classList.add('d-none');
+          st.savedMap.set(input, { rawFile: null, croppedFile: null, previewUrl: null, view: null, recropBtn, removeBtn });
+        });
+      }
+
+      input.addEventListener('change', () => {
+        const f = input.files && input.files[0];
+        if (!f) {
+          setError(input, '');
+          return;
+        }
+        if (!['image/jpeg', 'image/png'].includes(f.type) || !/\.(jpe?g|png)$/i.test(f.name)) {
+          setError(input, 'Format foto harus JPG atau PNG.');
+          return;
+        }
+        if (f.size > MAX_RAW_BYTES) {
+          setError(input, 'Ukuran file terlalu besar (maksimal 15 MB sebelum dipotong).');
+          return;
+        }
+        setError(input, '');
+        openCropper(input, f, null);
+      });
+    });
+  }
 
   /* ---------------- Aturan validasi per nama field ---------------- */
   const lines = v => v.split(/\r?\n/).map(s => s.trim()).filter(Boolean);

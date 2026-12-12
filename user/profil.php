@@ -40,20 +40,8 @@ require ROOT_PATH . '/includes/panel_header.php';
   <div class="np-card card-pad">
     <div class="row g-4">
       <div class="col-12 field">
-        <label class="form-label" for="foto">Foto profil</label>
-        <div class="d-flex gap-3 align-items-center">
-          <img id="fotoPreview" src="<?= e(avatar_src($me['foto'], $me['nama'])) ?>" class="avatar-lg flex-shrink-0" alt="Foto profil" width="112" height="112">
-          <div class="flex-fill">
-            <input class="form-control<?= invalid($errors, 'foto') ?>" id="foto" name="foto" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-preview="#fotoPreview">
-            <?= field_error($errors, 'foto') ?>
-            <?php if ($me['foto']): ?>
-              <div class="form-check mt-2">
-                <input class="form-check-input" type="checkbox" id="hapus_foto" name="hapus_foto" value="1">
-                <label class="form-check-label small" for="hapus_foto">Hapus foto saat ini</label>
-              </div>
-            <?php endif; ?>
-          </div>
-        </div>
+        <span class="form-label d-block">Foto profil</span>
+        <?= avatar_picker($me['foto'], $me['nama'], $errors, true) ?>
       </div>
       <div class="col-12">
         <div class="row g-3">

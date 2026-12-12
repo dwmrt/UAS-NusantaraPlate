@@ -42,7 +42,7 @@ $renderMenu = function (array $menu) use ($activeMenu) {
   <?php if (!empty($useDataTables)): ?>
   <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
   <?php endif; ?>
-  <link href="<?= e(url('assets/css/style.css')) ?>?v=8" rel="stylesheet">
+  <link href="<?= e(url('assets/css/style.css')) ?>?v=10" rel="stylesheet">
   <script>window.NP_BASE = <?= json_encode(BASE_URL) ?>;</script>
 </head>
 <body class="panel-body">
