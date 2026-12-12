@@ -256,7 +256,7 @@ $extraScripts = <<<HTML
 (function () {
   const D = $chartData;
   const INK = '#5C6470', GRID = '#ECE8E1';
-  Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+  Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
   Chart.defaults.color = INK;
 
   const elTren = document.getElementById('chartTren');

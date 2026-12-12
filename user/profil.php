@@ -53,7 +53,7 @@ require ROOT_PATH . '/includes/panel_header.php';
             <label class="form-label" for="emailRo">Email</label>
             <input class="form-control" id="emailRo" value="<?= e($me['email']) ?>" disabled>
           </div>
-          <p class="col-12 form-text mt-1">Username dan email tidak dapat diubah sendiri. Hubungi admin bila perlu.</p>
+          <p class="col-12 form-text mt-1">Username dan email tidak dapat diubah sendiri. <a href="<?= e(url('kontak.php')) ?>">Hubungi admin</a> bila perlu.</p>
           <div class="col-12 field">
             <label class="form-label" for="nama">Nama lengkap</label>
             <input class="form-control<?= invalid($errors, 'nama') ?>" id="nama" name="nama" value="<?= e($d['nama']) ?>" maxlength="100" autocomplete="name" placeholder="Nama lengkap sesuai identitas" required>

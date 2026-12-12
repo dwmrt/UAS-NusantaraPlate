@@ -43,6 +43,6 @@ if (!empty($_GET['avatar'])) {
     <circle cx="-20" cy="-10" r="9" fill="#FFFFFF" opacity=".7"/>
     <circle cx="18" cy="-4" r="6" fill="#FFFFFF" opacity=".6"/>
   </g>
-  <text x="400" y="500" text-anchor="middle" font-family="Georgia,'Playfair Display',serif" font-size="<?= $fs ?>" font-weight="700" fill="<?= $fg ?>"><?= $esc($t) ?></text>
+  <text x="400" y="500" text-anchor="middle" font-family="Georgia,'Lora',serif" font-size="<?= $fs ?>" font-weight="700" fill="<?= $fg ?>"><?= $esc($t) ?></text>
   <text x="400" y="545" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#4A515C">Ilustrasi sementara, foto belum diunggah</text>
 </svg>

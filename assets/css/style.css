@@ -22,8 +22,8 @@
   /* teks sekunder */
   --radius: 12px;
   --font-brand: 'Berkshire Swash', Georgia, serif;
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Lora', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --bs-body-bg: var(--mori);
   --bs-body-color: var(--nila);
