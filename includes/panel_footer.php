@@ -12,7 +12,7 @@
 <?php if (!empty($useChart)): ?>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <?php endif; ?>
-<script src="<?= e(url('assets/js/app.js')) ?>?v=7"></script>
+<script src="<?= e(url('assets/js/app.js')) ?>?v=8"></script>
 <?= $extraScripts ?? '' ?>
 </body>
 </html>

@@ -72,7 +72,7 @@ require __DIR__ . '/includes/header.php';
   <?php if ($rows): ?>
     <div class="row g-4 mb-4">
       <?php foreach ($rows as $a): ?>
-        <div class="col-sm-6 col-lg-4"><?= recipe_card($a, 'h2') ?></div>
+        <div class="col-12 col-md-6 col-lg-4"><?= recipe_card($a, 'h2') ?></div>
       <?php endforeach; ?>
     </div>
     <?= pagination_links($page, $pages) ?>

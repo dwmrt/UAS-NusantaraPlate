@@ -654,6 +654,67 @@
     porsi.addEventListener('change', render);
   }
 
+  /* ---------------- Garis bawah navbar yang mengikuti hover & aktif ---------------- */
+  const navList = document.querySelector('.np-navbar .navbar-nav');
+  if (navList) {
+    const links = [...navList.querySelectorAll('.nav-link')];
+    const activeLink = navList.querySelector('.nav-link.active');
+    const bar = document.createElement('li');
+    bar.className = 'nav-indicator';
+    bar.setAttribute('aria-hidden', 'true');
+    navList.appendChild(bar);
+
+    const mqDesktop = window.matchMedia('(min-width: 992px)');
+    let current = activeLink;
+
+    const moveTo = (link, animate = true) => {
+      if (!mqDesktop.matches || !link) {
+        bar.style.opacity = '0';
+        return;
+      }
+      if (!animate) bar.classList.remove('is-ready');
+      const navRect = navList.getBoundingClientRect();
+      const rect = link.getBoundingClientRect();
+      const cs = getComputedStyle(link);
+      const pl = parseFloat(cs.paddingLeft) || 0;
+      const pr = parseFloat(cs.paddingRight) || 0;
+      const x = rect.left - navRect.left + pl;
+      const w = Math.max(0, rect.width - pl - pr);
+      bar.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
+      bar.style.width = w.toFixed(1) + 'px';
+      bar.style.opacity = '1';
+      if (!animate) {
+        requestAnimationFrame(() => bar.classList.add('is-ready'));
+      }
+    };
+
+    const sync = () => {
+      if (mqDesktop.matches) {
+        navList.classList.add('has-indicator');
+        moveTo(current, false);
+      } else {
+        navList.classList.remove('has-indicator');
+        bar.style.opacity = '0';
+      }
+    };
+
+    links.forEach(link => {
+      link.addEventListener('mouseenter', () => { current = link; moveTo(link, true); });
+      link.addEventListener('focus', () => { current = link; moveTo(link, true); });
+    });
+    navList.addEventListener('mouseleave', () => { current = activeLink; moveTo(activeLink, true); });
+    navList.addEventListener('focusout', e => {
+      if (!navList.contains(e.relatedTarget)) {
+        current = activeLink;
+        moveTo(activeLink, true);
+      }
+    });
+
+    window.addEventListener('resize', sync);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+    sync();
+  }
+
   /* ---------------- Tutup otomatis notifikasi sukses / info ---------------- */
   document.querySelectorAll('.np-alert.alert-dismissible.alert-success, .np-alert.alert-dismissible.alert-info').forEach(el => {
     let timer = null;

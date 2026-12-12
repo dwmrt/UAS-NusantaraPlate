@@ -31,7 +31,7 @@
       </div>
     </div>
     <hr class="footer-rule">
-    <p class="footer-muted small mb-0">&copy; <?= date('Y') ?> Nusantara Plate · Proyek UAS Pemrograman Web. Resep ditulis ulang dengan kata-kata sendiri.</p>
+    <p class="footer-muted small mb-0">&copy; <?= date('Y') ?> Nusantara Plate · Proyek UAS Pemrograman Web.</p>
   </div>
 </footer>
 
@@ -49,8 +49,8 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
-<script src="<?= e(url('assets/js/app.js')) ?>?v=7"></script>
-<script src="<?= e(url('assets/js/motion.js')) ?>?v=1"></script>
+<script src="<?= e(url('assets/js/app.js')) ?>?v=8"></script>
+<script src="<?= e(url('assets/js/motion.js')) ?>?v=2"></script>
 <?= $extraScripts ?? '' ?>
 </body>
 </html>

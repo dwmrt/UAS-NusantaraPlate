@@ -28,9 +28,11 @@
       gsap.ticker.add(t => lenis.raf(t * 1000));
       gsap.ticker.lagSmoothing(0);
 
-      // Modal Bootstrap (lightbox galeri) mengunci scroll halaman; Lenis ikut berhenti
+      // Modal dan sidebar mobile Bootstrap mengunci scroll halaman; Lenis ikut berhenti
       document.addEventListener('show.bs.modal', () => lenis.stop());
       document.addEventListener('hidden.bs.modal', () => lenis.start());
+      document.addEventListener('show.bs.offcanvas', () => lenis.stop());
+      document.addEventListener('hidden.bs.offcanvas', () => lenis.start());
     }
 
     /* ---------------- Judul muncul per kata ---------------- */

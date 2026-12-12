@@ -1,8 +1,4 @@
 <?php
-/**
- * Bootstrap: konfigurasi, session, koneksi database, dan helper umum.
- * Di-include di baris pertama setiap halaman.
- */
 
 $configFile = __DIR__ . '/../config.php';
 if (!file_exists($configFile)) {
@@ -18,7 +14,7 @@ define('LOGIN_MAX_ATTEMPTS', 5);
 define('LOGIN_LOCK_MINUTES', 15);
 define('MAX_UPLOAD_BYTES', 2 * 1024 * 1024);
 
-// ---------------------------------------------------------------- Session
+// Session
 session_set_cookie_params([
     'lifetime' => 0,
     'path'     => '/',
@@ -27,7 +23,7 @@ session_set_cookie_params([
 ]);
 session_start();
 
-// ---------------------------------------------------------------- Database
+// Database
 try {
     $db = new PDO(
         'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4',
@@ -45,13 +41,13 @@ try {
     die('Koneksi database gagal. Pastikan MySQL berjalan dan database.sql sudah di-import.');
 }
 
-// ---------------------------------------------------------------- Daftar pilihan
+// Daftar pilihan
 const KATEGORI_LIST = ['Makanan Utama', 'Lauk dan Sayur', 'Jajanan dan Kue', 'Minuman Tradisional', 'Sambal dan Bumbu'];
 const DAERAH_LIST = ['Jawa Timur', 'Jawa Tengah', 'DI Yogyakarta', 'Jawa Barat', 'Sumatera Barat', 'Sumatera Selatan',
                      'Sulawesi Selatan', 'Bali', 'Maluku dan Papua', 'Lainnya'];
 const KESULITAN_LIST = ['mudah' => 'Mudah', 'sedang' => 'Sedang', 'sulit' => 'Sulit'];
 
-// ---------------------------------------------------------------- Helper output
+// Helper output
 function e($value): string
 {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
@@ -117,7 +113,7 @@ function avatar_src(?string $file, string $nama): string
     return url('placeholder.php?avatar=1&t=' . rawurlencode($nama));
 }
 
-// ---------------------------------------------------------------- CSRF
+// CSRF
 function csrf_token(): string
 {
     if (empty($_SESSION['csrf'])) {
@@ -140,7 +136,7 @@ function csrf_check(): void
     }
 }
 
-// ---------------------------------------------------------------- Auth
+// Auth
 $CURRENT_USER = null;
 
 if (!empty($_SESSION['user_id'])) {
@@ -207,7 +203,7 @@ function require_admin(): array
     return $u;
 }
 
-// ---------------------------------------------------------------- Pagination
+// Pagination
 function paginate(int $total, int $perPage): array
 {
     $pages = max(1, (int)ceil($total / $perPage));

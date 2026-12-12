@@ -162,7 +162,7 @@ require __DIR__ . '/includes/header.php';
         <p class="mt-3 mb-0 small text-muted-np"><i class="fa-solid fa-user-tag me-2" aria-hidden="true"></i>Narasumber: <strong class="text-body"><?= e($a['narasumber']) ?></strong></p>
       </section>
 
-      <section class="mb-5">
+      <section id="bahan" class="mb-5">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
           <h2 class="h3 mb-0">Bahan</h2>
           <div class="d-flex align-items-center gap-2 no-print">

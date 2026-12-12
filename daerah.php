@@ -23,7 +23,7 @@ require __DIR__ . '/includes/header.php';
         $n = (int)($art[$d]['n'] ?? 0);
         $g = (int)($gal[$d] ?? 0);
         $contoh = $n ? array_slice(explode('||', $art[$d]['judul']), 0, 3) : []; ?>
-      <div class="col-sm-6 col-lg-4">
+      <div class="col-12 col-md-6 col-lg-4">
         <section class="region-card d-flex flex-column">
           <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
             <h2 class="h5 mb-0"><?= e($d) ?></h2>
