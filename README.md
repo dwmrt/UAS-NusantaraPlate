@@ -26,6 +26,14 @@ Portal dokumentasi resep dan cerita kuliner tradisional Nusantara (proyek UAS Pe
 - **Responsif 3 Mode**: Desktop (navbar horizontal dengan garis bawah mengikuti hover/fokus), Tablet (tombol cepat akun + tombol Menu), dan HP (sidebar geser dari samping), dilengkapi smooth scroll (Lenis) dan favicon SVG/PNG lintas browser.
 - **Keamanan**: password di-hash (`password_hash`), seluruh query memakai prepared statement (PDO), output di-escape, token CSRF di semua form, session timeout 30 menit, blokir login 15 menit setelah 5 kali gagal, validasi isi file unggahan (magic bytes), proteksi eksekusi script pada `uploads/.htaccess`, dan captcha gambar sekali pakai berbasis server.
 
+## Desain UI (Figma)
+
+Desain antarmuka lengkap tersedia di Figma: [Nusantara Plate — UI Design System & Screens](https://www.figma.com/design/W8RNN9TuVn0vsNwlFGBHas)
+
+- **01 · Design System**: token warna lokal (*Batik Nila & Kain Mori*), skala tipografi, dan komponen siap pakai (`Button`, `Badge`, `Card/Recipe`, `Card/Gallery`, `Card/KPI Tile`).
+- **02 · Website Publik**: layar Beranda Desktop (1440px), Beranda Mobile (390px), dan Sidebar Geser Mobile (390px).
+- **03 · Dashboards**: layar Dashboard Admin Laporan (1440px) dan Dashboard User Studio Kontributor (1440px).
+
 ## Kebutuhan Sistem
 
 - XAMPP (Apache, MySQL/MariaDB, PHP 8.x)
