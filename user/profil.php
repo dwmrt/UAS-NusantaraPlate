@@ -9,7 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     foreach (array_keys($d) as $k) $d[$k] = post($k);
     if ($m = v_nama($d['nama'])) $errors['nama'] = $m;
-    if ($d['alamat'] === '') $errors['alamat'] = 'Alamat wajib diisi.';
+    if ($d['alamat'] === '') $errors['alamat'] = 'Domisili wajib diisi.';
     if ($m = v_telp($d['telp'])) $errors['telp'] = $m;
     $up = check_upload('foto');
     if ($up['error']) $errors['foto'] = $up['error'];
@@ -77,8 +77,8 @@ require ROOT_PATH . '/includes/panel_header.php';
             <?= field_error($errors, 'telp') ?>
           </div>
           <div class="col-12 field">
-            <label class="form-label" for="alamat">Alamat</label>
-            <textarea class="form-control<?= invalid($errors, 'alamat') ?>" id="alamat" name="alamat" rows="3" autocomplete="street-address" placeholder="Contoh: Jl. Melati No. 5, Kota Kediri" required><?= e($d['alamat']) ?></textarea>
+            <label class="form-label" for="alamat">Domisili</label>
+            <input class="form-control<?= invalid($errors, 'alamat') ?>" id="alamat" name="alamat" value="<?= e($d['alamat']) ?>" autocomplete="address-level2" placeholder="Contoh: Kota Kediri, Jawa Timur" required>
             <?= field_error($errors, 'alamat') ?>
           </div>
           <div class="col-12 d-flex flex-wrap gap-2">

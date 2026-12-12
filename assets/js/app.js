@@ -62,7 +62,7 @@
   const rules = {
     nama: v => !v ? 'Nama wajib diisi.' : (!/^[\p{L} ]+$/u.test(v) ? 'Nama hanya boleh berisi huruf dan spasi.' : ''),
     username: v => !v ? 'Username wajib diisi.' : (!/^\w{4,20}$/.test(v) ? 'Username 4–20 karakter, hanya huruf, angka, dan underscore.' : ''),
-    alamat: v => !v ? 'Alamat wajib diisi.' : '',
+    alamat: v => !v ? 'Domisili wajib diisi.' : '',
     telp: v => {
       if (!v) return 'Nomor telepon wajib diisi.';
       if (!/^(08|\+62)\d+$/.test(v)) return 'Nomor telepon harus diawali 08 atau +62 dan hanya berisi angka.';

@@ -93,8 +93,8 @@ require ROOT_PATH . '/includes/panel_header.php';
       <?= field_error($errors, 'telp') ?>
     </div>
     <div class="col-12 field">
-      <label class="form-label" for="alamat">Alamat</label>
-      <textarea class="form-control<?= invalid($errors, 'alamat') ?>" id="alamat" name="alamat" rows="2" placeholder="Contoh: Jl. Melati No. 5, Kota Kediri" required><?= e($d['alamat']) ?></textarea>
+      <label class="form-label" for="alamat">Domisili</label>
+      <input class="form-control<?= invalid($errors, 'alamat') ?>" id="alamat" name="alamat" value="<?= e($d['alamat']) ?>" autocomplete="address-level2" placeholder="Contoh: Kota Kediri, Jawa Timur" required>
       <?= field_error($errors, 'alamat') ?>
     </div>
     <div class="col-12 field">

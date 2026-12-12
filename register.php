@@ -59,8 +59,8 @@ require __DIR__ . '/includes/header.php';
                 <?= field_error($errors, 'username') ?>
               </div>
               <div class="col-12 field">
-                <label class="form-label" for="alamat">Alamat</label>
-                <input class="form-control<?= invalid($errors, 'alamat') ?>" id="alamat" name="alamat" value="<?= e($d['alamat']) ?>" autocomplete="street-address" placeholder="Contoh: Jl. Melati No. 5, Kota Kediri" required>
+                <label class="form-label" for="alamat">Domisili</label>
+                <input class="form-control<?= invalid($errors, 'alamat') ?>" id="alamat" name="alamat" value="<?= e($d['alamat']) ?>" autocomplete="address-level2" placeholder="Contoh: Kota Kediri, Jawa Timur" required>
                 <?= field_error($errors, 'alamat') ?>
               </div>
               <div class="col-12 field">

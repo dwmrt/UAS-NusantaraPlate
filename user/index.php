@@ -27,7 +27,7 @@ require ROOT_PATH . '/includes/panel_header.php';
       <dl class="text-start small mb-4">
         <dt class="text-muted-np fw-normal">Email</dt><dd class="text-break"><?= e($me['email']) ?></dd>
         <dt class="text-muted-np fw-normal">Telepon</dt><dd><?= e($me['telp']) ?></dd>
-        <dt class="text-muted-np fw-normal">Alamat</dt><dd><?= e($me['alamat']) ?></dd>
+        <dt class="text-muted-np fw-normal">Domisili</dt><dd><?= e($me['alamat']) ?></dd>
         <dt class="text-muted-np fw-normal">Bergabung</dt><dd class="mb-0"><?= tanggal($me['created_at']) ?></dd>
       </dl>
       <a class="btn btn-outline-np w-100" href="<?= e(url('user/profil.php')) ?>">Edit Profil</a>

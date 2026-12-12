@@ -12,7 +12,7 @@ $format = ($_GET['format'] ?? '') === 'pdf' ? 'pdf' : 'excel';
 
 if ($data === 'users') {
     $judul = 'Data User';
-    $head = ['No', 'Nama', 'Username', 'Email', 'Telepon', 'Alamat', 'Role', 'Status', 'Tanggal Daftar'];
+    $head = ['No', 'Nama', 'Username', 'Email', 'Telepon', 'Domisili', 'Role', 'Status', 'Tanggal Daftar'];
     $rows = array_map(fn($r) => [$r['nama'], $r['username'], $r['email'], $r['telp'], $r['alamat'], $r['role'], $r['status'], tanggal($r['created_at'])],
         $db->query('SELECT * FROM users ORDER BY created_at')->fetchAll());
 } else {

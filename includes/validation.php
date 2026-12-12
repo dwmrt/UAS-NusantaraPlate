@@ -147,7 +147,7 @@ function validate_user(array $d, bool $withPassword, int $exceptId = 0): array
     if ($m = v_nama($d['nama'])) $err['nama'] = $m;
     if ($m = v_username($d['username'])) $err['username'] = $m;
     elseif (exists_in_users('username', $d['username'], $exceptId)) $err['username'] = 'Username sudah terdaftar, gunakan yang lain.';
-    if ($d['alamat'] === '') $err['alamat'] = 'Alamat wajib diisi.';
+    if ($d['alamat'] === '') $err['alamat'] = 'Domisili wajib diisi.';
     if ($m = v_telp($d['telp'])) $err['telp'] = $m;
     if ($m = v_email($d['email'])) $err['email'] = $m;
     elseif (exists_in_users('email', $d['email'], $exceptId)) $err['email'] = 'Email sudah terdaftar, gunakan email lain.';
