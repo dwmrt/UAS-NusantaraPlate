@@ -223,6 +223,25 @@ INSERT INTO gallery (user_id, nama_makanan, daerah, kategori, file_foto, deskrip
 
 -- Foto artikel dan galeri (file ada di uploads/artikel dan uploads/galeri)
 UPDATE articles SET gambar = 'rawon.jpg' WHERE id = 1;
+UPDATE articles SET gambar = 'gudeg.jpg' WHERE id = 2;
+UPDATE articles SET gambar = 'rendang.jpg' WHERE id = 3;
+UPDATE articles SET gambar = 'pempek.jpg' WHERE id = 4;
+UPDATE articles SET gambar = 'soto-lamongan.jpg' WHERE id = 5;
+UPDATE articles SET gambar = 'tahu-takwa.jpg' WHERE id = 6;
+UPDATE articles SET gambar = 'getuk-pisang.jpg' WHERE id = 7;
+UPDATE articles SET gambar = 'es-dawet-ayu.jpg' WHERE id = 8;
+UPDATE articles SET gambar = 'coto-makassar.jpg' WHERE id = 9;
+UPDATE articles SET gambar = 'sambal-matah.jpg' WHERE id = 10;
+UPDATE gallery SET file_foto = 'rawon-setan.jpg' WHERE id = 1;
+UPDATE gallery SET file_foto = 'gudeg-kendil.jpg' WHERE id = 2;
+UPDATE gallery SET file_foto = 'rendang-lebaran.jpg' WHERE id = 3;
+UPDATE gallery SET file_foto = 'pempek-lenjer.jpg' WHERE id = 4;
+UPDATE gallery SET file_foto = 'soto-lamongan.jpg' WHERE id = 5;
+UPDATE gallery SET file_foto = 'tahu-takwa-goreng.jpg' WHERE id = 6;
+UPDATE gallery SET file_foto = 'getuk-pisang.jpg' WHERE id = 7;
+UPDATE gallery SET file_foto = 'es-dawet-ayu.jpg' WHERE id = 8;
+UPDATE gallery SET file_foto = 'papeda-kuah-kuning.jpg' WHERE id = 9;
+UPDATE gallery SET file_foto = 'sambal-matah.jpg' WHERE id = 10;
 
 -- Komentar & rating, favorit, like contoh
 INSERT INTO comments (article_id, user_id, isi, rating, created_at) VALUES

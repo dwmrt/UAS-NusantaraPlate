@@ -1,5 +1,8 @@
 config.php
-uploads/
+uploads/*
+!uploads/.htaccess
+!uploads/artikel/
+!uploads/galeri/
 vendor/
 .DS_Store
 Thumbs.db
