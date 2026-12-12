@@ -1,68 +1,117 @@
 # Nusantara Plate
 
-Portal dokumentasi resep dan cerita kuliner tradisional Nusantara (proyek UAS Pemrograman Web).
-PHP native + MySQL + Bootstrap 5, dijalankan di XAMPP. Spesifikasi lengkap ada di PRD.
+Portal dokumentasi resep dan cerita kuliner tradisional Nusantara (proyek UAS Pemrograman Web). Dibangun dengan PHP native, MySQL, dan Bootstrap 5 untuk dijalankan di XAMPP.
 
-## Cara menjalankan
+## Fitur Utama
 
-1. Letakkan folder ini di `C:\xampp\htdocs\UAS-NusantaraPlate`.
-2. Aktifkan ekstensi **GD** (dipakai untuk gambar captcha), lihat bagian *Mengaktifkan GD* di bawah.
-   Lalu jalankan **Apache** dan **MySQL** dari XAMPP Control Panel.
-3. Import `database.sql` lewat phpMyAdmin (tab Import) atau:
-   `C:\xampp\mysql\bin\mysql.exe -uroot < database.sql`
-   (Perintah ini menghapus dan membuat ulang database `uas_nusantara_plate`.)
-4. Salin `config.example.php` menjadi `config.php` bila belum ada, lalu sesuaikan
-   kredensial database dan `BASE_URL`.
-5. Buka http://localhost/UAS-NusantaraPlate/
+### Halaman Publik
+- **Beranda (`index.php`)**: pencarian resep, pintasan kategori, resep paling banyak dibaca beserta narasumbernya, resep terbaru, peta rasa ringkas, galeri foto, dan ulasan terbaru dari pembaca.
+- **Arsip & Detail Resep (`artikel.php`, `artikel_detail.php`)**: filter berdasarkan daerah, jenis hidangan, dan urutan; cerita asal-usul beserta narasumber; **kalkulator porsi otomatis** yang menyesuaikan takaran bahan; komentar & rating 1-5; tombol suka, favorit, dan cetak resep.
+- **Peta Rasa (`daerah.php`)**: persebaran jumlah resep dan foto galeri per daerah di Indonesia.
+- **Galeri Makanan (`galeri.php`)**: foto makanan daerah kiriman anggota dengan filter dan modal lightbox.
+- **Tentang Kami & Contact Us (`tentang.php`, `kontak.php`)**: profil portal dan formulir pesan langsung ke admin dengan gambar captcha.
 
-## Mengaktifkan GD
+### Area Kontributor (`user/`)
+- **Dashboard Saya (`user/index.php`)**: ringkasan jumlah pembaca, rating, resep ditulis, foto galeri, daftar resep saya, galeri terbaru, tanggapan pembaca, dan resep favorit.
+- **Manajemen Resep & Galeri (`user/artikel.php`, `user/galeri.php`)**: tambah, edit, dan hapus resep atau foto galeri milik sendiri.
+- **Profil & Keamanan (`user/profil.php`, `user/password.php`)**: ubah nama, domisili, nomor telepon, ganti password, serta **pemilih foto profil bulat dengan fitur crop 1:1** (geser posisi, zoom, dan putar 90°).
 
-Captcha di form Daftar dan Contact Us berupa gambar yang dibuat PHP dengan ekstensi GD.
-Di XAMPP bawaan ekstensi ini sering masih nonaktif, dan tanpa GD gambar captcha tidak muncul.
+### Area Admin (`admin/`)
+- **Dashboard Laporan (`admin/index.php`)**: 4 kartu KPI, grafik batang tren bulanan (User, Artikel, Galeri), diagram donat jenis hidangan, daftar resep terpopuler, panel aktivitas & moderasi dengan filter pill, dan grafik sebaran daerah.
+- **Kelola Data (`admin/users.php`, `admin/artikel.php`, `admin/galeri.php`, `admin/pesan.php`)**: manajemen akun pengguna, moderasi/edit artikel, kelola galeri, dan baca/hapus pesan masuk dari Contact Us (dilengkapi DataTables).
+- **Export Laporan (`admin/export.php`)**: unduh data user dan artikel ke format **Excel (`.xls`)** maupun halaman cetak **PDF**.
 
-1. Buka `C:\xampp\php\php.ini` (di XAMPP Control Panel: tombol **Config** pada baris Apache, pilih `PHP (php.ini)`).
+### Tampilan & Keamanan
+- **Tema & Tipografi**: palet *Batik Nila & Kain Mori* (`#1C2536`, `#F9F8F6`, `#B85D3B`) dengan font **Berkshire Swash** (brand), **Lora** (judul), dan **Plus Jakarta Sans** (teks & grafik).
+- **Responsif 3 Mode**: Desktop (navbar horizontal dengan garis bawah mengikuti hover/fokus), Tablet (tombol cepat akun + tombol Menu), dan HP (sidebar geser dari samping), dilengkapi smooth scroll (Lenis) dan favicon SVG/PNG lintas browser.
+- **Keamanan**: password di-hash (`password_hash`), seluruh query memakai prepared statement (PDO), output di-escape, token CSRF di semua form, session timeout 30 menit, blokir login 15 menit setelah 5 kali gagal, validasi isi file unggahan (magic bytes), proteksi eksekusi script pada `uploads/.htaccess`, dan captcha gambar sekali pakai berbasis server.
+
+## Kebutuhan Sistem
+
+- XAMPP (Apache, MySQL/MariaDB, PHP 8.x)
+- Ekstensi PHP **GD** dengan dukungan FreeType (untuk gambar captcha)
+
+## Cara Menjalankan
+
+1. Letakkan folder proyek ini di `C:\xampp\htdocs\UAS-NusantaraPlate`.
+2. Aktifkan ekstensi **GD** pada PHP (lihat bagian *Mengaktifkan Ekstensi GD* di bawah), lalu jalankan **Apache** dan **MySQL** dari XAMPP Control Panel.
+3. Import `database.sql` lewat phpMyAdmin (tab **Import**) atau jalankan perintah berikut di terminal:
+   ```bash
+   C:\xampp\mysql\bin\mysql.exe -uroot < database.sql
+   ```
+   Perintah ini akan membuat ulang database `uas_nusantara_plate` beserta data demo.
+4. Salin `config.example.php` menjadi `config.php` bila belum ada, lalu sesuaikan kredensial database dan `BASE_URL`:
+   ```php
+   define('DB_HOST', 'localhost');
+   define('DB_NAME', 'uas_nusantara_plate');
+   define('DB_USER', 'root');
+   define('DB_PASS', '');
+   define('BASE_URL', '/UAS-NusantaraPlate');
+   define('MODERASI_ARTIKEL', false);
+   ```
+5. Buka di browser: http://localhost/UAS-NusantaraPlate/
+
+## Mengaktifkan Ekstensi GD
+
+Captcha pada form Daftar dan Contact Us berupa gambar 6 karakter bergelombang yang dibuat di server menggunakan PHP GD. Jika GD belum aktif di XAMPP:
+
+1. Buka `C:\xampp\php\php.ini` (dari XAMPP Control Panel: klik **Config** pada baris Apache, pilih `PHP (php.ini)`).
 2. Cari baris `;extension=gd`, hapus tanda `;` di depannya sehingga menjadi `extension=gd`, lalu simpan.
-3. Restart Apache: tekan **Stop** lalu **Start** pada baris Apache.
+3. Restart Apache (**Stop** lalu **Start**).
+4. Cek hasil dengan membuka http://localhost/UAS-NusantaraPlate/api/captcha_img.php. Jika berhasil, tampil gambar kode captcha (bukan teks *"Ekstensi GD belum aktif"*).
 
-Cek berhasil: buka http://localhost/UAS-NusantaraPlate/api/captcha_img.php, yang tampil harus gambar kode,
-bukan tulisan "Ekstensi GD belum aktif".
-
-## Akun demo
+## Akun Demo
 
 | Peran | Email | Password |
 |---|---|---|
-| Admin | admin@nusantaraplate.test | admin12345 |
-| User  | zakaria_elise@example.com (juga anyabutler06@, katie.fraser@, steven7@, grace.franklin@) | sesuai hash di `database.sql` |
+| Admin | `admin@nusantaraplate.test` | `admin12345` |
+| User | `zakaria_elise@example.com` (juga `anyabutler06@`, `katie.fraser@`, `steven7@`, `grace.franklin@`) | sesuai hash di `database.sql` |
 
-Akun admin pertama dibuat langsung lewat `database.sql`; pendaftaran biasa selalu menghasilkan role `user`.
+Akun admin pertama dibuat lewat `database.sql`. Pendaftaran melalui halaman Daftar selalu menghasilkan role `user`.
 
-## Struktur folder
+## Struktur Proyek
 
+```text
+UAS-NusantaraPlate/
+├── index.php                 Beranda / landing page
+├── tentang.php               Tentang Nusantara Plate
+├── artikel.php               Daftar & pencarian resep
+├── artikel_detail.php        Detail resep, kalkulator porsi, komentar & rating
+├── daerah.php                Peta rasa menurut daerah
+├── galeri.php                Galeri foto makanan & lightbox
+├── kontak.php                Formulir Contact Us
+├── register.php              Pendaftaran akun kontributor (dengan crop avatar & captcha)
+├── login.php, logout.php     Autentikasi & pembatasan gagal login
+├── placeholder.php           Ilustrasi & avatar inisial SVG cadangan
+├── config.example.php        Contoh konfigurasi database & aplikasi
+├── database.sql              Skema tabel MySQL & data demo
+├── admin/                    Dashboard laporan, kelola user/artikel/galeri/pesan, export
+├── user/                     Dashboard kontributor, resep/galeri sendiri, favorit, profil, password
+├── api/
+│   ├── cek.php               Validasi live ketersediaan username & email
+│   └── captcha_img.php       Generator gambar captcha bergelombang (PHP GD)
+├── assets/
+│   ├── css/style.css         Stylesheet tema Batik Nila & Kain Mori
+│   ├── js/app.js             Validasi form, crop foto profil, navbar indicator, lightbox, kalkulator porsi
+│   ├── js/motion.js          Smooth scroll (Lenis), animasi judul & kartu (GSAP/Motion)
+│   └── img/                  Motif SVG dan favicon (SVG, PNG 32px, Apple Touch Icon)
+├── includes/
+│   ├── init.php              Inisialisasi session, koneksi PDO, helper umum
+│   ├── validation.php        Validasi server, upload aman, captcha
+│   ├── components.php        Komponen kartu resep, galeri, avatar picker, badge
+│   ├── header.php, footer.php            Layout halaman publik
+│   ├── panel_header.php, panel_footer.php Layout dashboard user & admin
+│   ├── pages/                Form artikel & galeri bersama (user dan admin)
+│   └── fonts/                Font DejaVu Serif Bold untuk captcha (LICENSE-DejaVu.txt)
+└── uploads/
+    ├── .htaccess             Menolak eksekusi script di folder upload
+    ├── artikel/              10 foto demo artikel resep (1280x720)
+    ├── galeri/               10 foto demo galeri makanan (900x900)
+    └── profil/               Foto profil pengguna (diabaikan oleh Git)
 ```
-index.php, tentang.php, galeri.php, artikel.php, artikel_detail.php,
-daerah.php, kontak.php, register.php, login.php, logout.php   halaman tamu
-user/        dashboard, profil, password, resep & galeri milik sendiri, favorit
-admin/       dashboard laporan, kelola user/artikel/galeri, pesan, export
-includes/    init (session, DB, helper), validation, components, layout
-includes/pages/  form artikel & galeri (dipakai bersama oleh user dan admin)
-includes/fonts/  font DejaVu Serif Bold untuk gambar captcha (lisensi bebas, lihat LICENSE-DejaVu.txt)
-api/cek.php  cek username/email sudah terdaftar (validasi langsung di form)
-api/captcha_img.php  gambar captcha bergelombang (butuh GD)
-placeholder.php  ilustrasi SVG sementara untuk data yang belum punya foto
-uploads/     foto unggahan (dibuat otomatis, tidak masuk Git)
-```
 
-## Catatan
+## Catatan Konfigurasi
 
-- **Foto demo**: data demo belum memiliki foto, sehingga tampil ilustrasi bertuliskan
-  "Ilustrasi sementara, foto belum diunggah". Unggah foto sendiri atau foto bebas pakai lewat menu Edit.
-- **Moderasi artikel (FR-33)**: set `MODERASI_ARTIKEL` ke `true` di `config.php`
-  agar artikel baru dari user berstatus *Menunggu* sampai disetujui admin.
-- **Keamanan**: password di-hash (`password_hash`), semua query memakai prepared statement,
-  output di-escape, token CSRF di semua form, session timeout 30 menit, login diblokir
-  15 menit setelah 5 kali salah, upload dicek dari isi file (bukan ekstensi) dan
-  folder `uploads/` menolak eksekusi script.
-- **Captcha**: gambar 6 huruf dan angka acak yang diputar dan dibengkokkan, dibuat di server
-  (`api/captcha_img.php`). Kodenya disimpan di session, tidak pernah dikirim sebagai teks ke browser,
-  berlaku sekali pakai, dan huruf besar/kecil dianggap sama. Karakter yang mirip (0/O, 1/I/l, 5/S, 2/Z)
-  tidak dipakai. Tombol **Ganti Kode** memuat gambar baru tanpa memuat ulang halaman.
+- **Moderasi artikel**: ubah `MODERASI_ARTIKEL` menjadi `true` di `config.php` bila ingin setiap resep baru dari user berstatus *Menunggu* sampai disetujui admin.
+- **Foto demo**: 10 foto resep dan 10 foto galeri demo sudah tersedia di `uploads/artikel/` dan `uploads/galeri/`. Untuk foto profil (`uploads/profil/`), bila belum diunggah akan otomatis menampilkan avatar inisial dari `placeholder.php`.
+- **Captcha**: memakai 6 huruf/angka acak tanpa karakter yang mirip (`0/O`, `1/I/l`, `5/S`, `2/Z`), disimpan di session, tidak peka huruf besar/kecil, berlaku sekali pakai, dan dapat diganti langsung lewat tombol **Ganti Kode**.
