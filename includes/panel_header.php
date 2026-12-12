@@ -19,12 +19,21 @@ $menuUser = [
     'profil'    => ['user/profil.php', 'fa-user-pen', 'Edit Profil'],
     'password'  => ['user/password.php', 'fa-key', 'Ganti Password'],
 ];
+$adminBadges = [];
+if ($u && $u['role'] === 'admin') {
+    $ab = $db->query("SELECT
+        (SELECT COUNT(*) FROM articles WHERE status = 'pending') pending,
+        (SELECT COUNT(*) FROM messages) pesan")->fetch();
+    if (!empty($ab['pending'])) $adminBadges['a-artikel'] = (int)$ab['pending'];
+    if (!empty($ab['pesan']))   $adminBadges['a-pesan']   = (int)$ab['pesan'];
+}
 $bodyClass = 'panel-body';
-$renderMenu = function (array $menu) use ($activeMenu) {
+$renderMenu = function (array $menu) use ($activeMenu, $adminBadges) {
     foreach ($menu as $key => [$href, $icon, $label]) {
         $active = $activeMenu === $key;
+        $badge = !empty($adminBadges[$key]) ? '<span class="side-badge">' . (int)$adminBadges[$key] . '</span>' : '';
         echo '<a class="side-link' . ($active ? ' active' : '') . '" href="' . e(url($href)) . '"' . ($active ? ' aria-current="page"' : '') . '>'
-           . '<i class="fa-solid ' . $icon . ' fa-fw"></i><span>' . e($label) . '</span></a>';
+           . '<i class="fa-solid ' . $icon . ' fa-fw" aria-hidden="true"></i><span class="flex-fill text-truncate">' . e($label) . '</span>' . $badge . '</a>';
     }
 };
 ?>
@@ -46,12 +55,12 @@ $renderMenu = function (array $menu) use ($activeMenu) {
   <?php if (!empty($useDataTables)): ?>
   <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
   <?php endif; ?>
-  <link href="<?= e(url('assets/css/style.css')) ?>?v=19" rel="stylesheet">
+  <link href="<?= e(url('assets/css/style.css')) ?>?v=28" rel="stylesheet">
   <script>window.NP_BASE = <?= json_encode(BASE_URL) ?>;</script>
 </head>
 <body class="panel-body">
 <div class="panel-wrap">
-  <aside class="offcanvas-lg offcanvas-start panel-side" tabindex="-1" id="sidebar" aria-label="Menu dashboard">
+  <aside class="offcanvas-lg offcanvas-start panel-side" tabindex="-1" id="sidebar" aria-label="Menu dashboard" data-lenis-prevent>
     <div class="offcanvas-header">
       <span class="side-brand">Nusantara<span class="text-accent">Plate</span></span>
       <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Tutup"></button>
@@ -84,11 +93,19 @@ $renderMenu = function (array $menu) use ($activeMenu) {
 
   <div class="panel-main">
     <header class="panel-top">
-      <button class="btn btn-light-np d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Buka menu">
-        <i class="fa-solid fa-bars"></i>
+      <button class="btn btn-light-np d-lg-none btn-tap" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Buka menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
-      <h1 class="panel-title"><?= e($pageTitle) ?></h1>
-      <a class="btn btn-light-np ms-auto d-none d-sm-inline-flex" href="<?= e(url()) ?>"><i class="fa-solid fa-globe me-2"></i>Website</a>
+      <div class="min-w-0">
+        <h1 class="panel-title text-truncate"><?= e($pageTitle) ?></h1>
+      </div>
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <a class="btn btn-light-np d-none d-sm-inline-flex align-items-center gap-2" href="<?= e(url()) ?>"><i class="fa-solid fa-globe" aria-hidden="true"></i><span>Website</span></a>
+        <a class="panel-user-chip d-none d-md-inline-flex align-items-center gap-2 text-decoration-none" href="<?= e(url('user/profil.php')) ?>" title="Edit Profil">
+          <img src="<?= e(avatar_src($u['foto'], $u['nama'])) ?>" alt="" class="avatar-sm" width="30" height="30">
+          <span class="small fw-medium text-body"><?= e(explode(' ', $u['nama'])[0]) ?></span>
+        </a>
+      </div>
     </header>
     <div class="panel-content">
       <?php foreach (get_flashes() as $f): ?>
