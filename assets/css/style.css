@@ -82,7 +82,7 @@ img { max-width: 100%; }
 .hero h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.12; font-weight: 700; }
 .hero .lead { color: var(--abu-nila); max-width: 34rem; font-size: 1.12rem; }
 
-.hero-img { border-radius: 18px; border: 1px solid var(--krem); aspect-ratio: 4/3; object-fit: cover; width: 100%; background: var(--putih); }
+.hero-img { border-radius: 18px; border: 1px solid var(--krem); aspect-ratio: 4/3; object-fit: cover; width: 100%; height: auto; display: block; background: var(--putih); }
 .hero-stat { border-left: 2px solid var(--sogan); padding-left: .85rem; }
 .hero-stat strong { font-family: var(--font-serif); font-size: 1.6rem; display: block; line-height: 1.1; }
 .hero-stat span { color: var(--abu-nila); font-size: .85rem; }
@@ -104,7 +104,10 @@ img { max-width: 100%; }
 .recipe-card:hover { border-color: var(--sogan); }
 /* Angkat saat hover hanya bila motion.js tidak aktif; kalau aktif, Motion yang menggerakkan */
 html:not(.motion-on) .recipe-card:hover { transform: translateY(-2px); }
-.recipe-card .thumb { aspect-ratio: 4/3; width: 100%; object-fit: cover; background: var(--mori); border-bottom: 1px solid var(--krem); }
+.recipe-card .recipe-media { position: relative; aspect-ratio: 4/3; width: 100%; overflow: hidden; background: var(--mori); border-bottom: 1px solid var(--krem); flex-shrink: 0; }
+.recipe-card .thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s; }
+html:not(.motion-on) .recipe-card:hover .thumb { transform: scale(1.04); }
+.motion-on .recipe-card .thumb { transition: none; }
 .recipe-card .body { padding: 1.1rem 1.2rem 1.25rem; display: flex; flex-direction: column; gap: .45rem; flex: 1; }
 .recipe-card :is(h2,h3) { font-size: 1.2rem; margin: 0; line-height: 1.3; }
 .recipe-card :is(h2,h3) a { color: var(--nila); text-decoration: none; }
@@ -121,11 +124,12 @@ html:not(.motion-on) .recipe-card:hover { transform: translateY(-2px); }
 .badge-role { background: var(--sogan); color: #fff; font-weight: 500; }
 
 /* Galeri */
-.gallery-item { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--krem); background: var(--putih); display: block; width: 100%; padding: 0; text-align: left; }
-.gallery-item img { aspect-ratio: 1/1; width: 100%; object-fit: cover; transition: transform .35s; display: block; }
+.gallery-item { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--krem); background: var(--putih); display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; text-align: left; transition: border-color .2s; }
+.gallery-item .gallery-media { position: relative; display: block; aspect-ratio: 1/1; width: 100%; overflow: hidden; background: var(--mori); border-bottom: 1px solid var(--krem); flex-shrink: 0; }
+.gallery-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .35s; display: block; }
 html:not(.motion-on) .gallery-item:hover img { transform: scale(1.04); }
 .motion-on .gallery-item img { transition: none; }
-.gallery-item .caption { padding: .8rem 1rem; }
+.gallery-item .caption { padding: .8rem 1rem; width: 100%; }
 .gallery-item .caption strong { font-family: var(--font-serif); font-size: 1.05rem; display: block; color: var(--nila); }
 .gallery-item .caption small { color: var(--abu-nila); }
 .gallery-item:hover { border-color: var(--sogan); }
@@ -186,7 +190,7 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible { outline: 2px soli
 .empty-state i { font-size: 2.5rem; color: var(--krem); margin-bottom: 1rem; }
 
 /* ---------- Detail artikel ---------- */
-.article-hero-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 16px; border: 1px solid var(--krem); }
+.article-hero-img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; display: block; border-radius: 16px; border: 1px solid var(--krem); }
 .article-title { font-size: clamp(1.9rem, 4.5vw, 2.9rem); line-height: 1.15; }
 .fact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .75rem; }
 .fact { background: var(--putih); border: 1px solid var(--krem); border-radius: 10px; padding: .8rem 1rem; }
@@ -273,7 +277,7 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible { outline: 2px soli
 
 /* Modal galeri */
 .modal-content { border: 1px solid var(--krem); border-radius: 16px; }
-.lightbox-img { width: 100%; max-height: 70vh; object-fit: contain; background: var(--mori); border-radius: 12px; }
+.lightbox-img { width: 100%; height: auto; max-height: 70vh; object-fit: contain; display: block; background: var(--mori); border-radius: 12px; }
 
 /* Peta rasa */
 .region-card { background: var(--putih); border: 1px solid var(--krem); border-radius: var(--radius); padding: 1.25rem; height: 100%; }

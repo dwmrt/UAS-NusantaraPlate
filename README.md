@@ -10,7 +10,7 @@ PHP native + MySQL + Bootstrap 5, dijalankan di XAMPP. Spesifikasi lengkap ada d
    Lalu jalankan **Apache** dan **MySQL** dari XAMPP Control Panel.
 3. Import `database.sql` lewat phpMyAdmin (tab Import) atau:
    `C:\xampp\mysql\bin\mysql.exe -uroot < database.sql`
-   (Perintah ini menghapus dan membuat ulang database `nusantara_plate`.)
+   (Perintah ini menghapus dan membuat ulang database `uas_nusantara_plate`.)
 4. Salin `config.example.php` menjadi `config.php` bila belum ada, lalu sesuaikan
    kredensial database dan `BASE_URL`.
 5. Buka http://localhost/UAS-NusantaraPlate/
@@ -32,7 +32,7 @@ bukan tulisan "Ekstensi GD belum aktif".
 | Peran | Email | Password |
 |---|---|---|
 | Admin | admin@nusantaraplate.test | admin12345 |
-| User  | sari@nusantaraplate.test (juga bagus@, rina@, dimas@, ayu@) | user12345 |
+| User  | zakaria_elise@example.com (juga anyabutler06@, katie.fraser@, steven7@, grace.franklin@) | sesuai hash di `database.sql` |
 
 Akun admin pertama dibuat langsung lewat `database.sql`; pendaftaran biasa selalu menghasilkan role `user`.
 

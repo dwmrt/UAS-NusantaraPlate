@@ -1,18 +1,9 @@
--- =========================================================
--- Nusantara Plate — skema database + data demo
--- Import lewat phpMyAdmin atau:  mysql -uroot < database.sql
--- Akun demo:
---   Admin : admin@nusantaraplate.test  / admin12345
---   User  : sari@nusantaraplate.test   / user12345  (dan 4 user lain, password sama)
--- =========================================================
-
 DROP DATABASE IF EXISTS uas_nusantara_plate;
 CREATE DATABASE uas_nusantara_plate CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE uas_nusantara_plate;
 
--- ---------------------------------------------------------
 -- Tabel utama
--- ---------------------------------------------------------
+
 CREATE TABLE users (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nama VARCHAR(100) NOT NULL,
@@ -70,9 +61,8 @@ CREATE TABLE messages (
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------
 -- Tabel fitur tambahan
--- ---------------------------------------------------------
+
 CREATE TABLE comments (
   id INT AUTO_INCREMENT PRIMARY KEY,
   article_id INT NOT NULL,
@@ -114,27 +104,19 @@ CREATE TABLE login_attempts (
   INDEX idx_attempt (email, ip, attempted_at)
 ) ENGINE=InnoDB;
 
--- =========================================================
--- DATA DEMO
--- =========================================================
+-- DATA DEMO --
 
 -- Admin pertama (dibuat manual sesuai aturan bisnis). Password: admin12345
 INSERT INTO users (id, nama, username, alamat, telp, email, password, role, status, created_at) VALUES
 (1, 'Admin Nusantara', 'admin', 'Jl. Kawung No. 1, Surabaya', '081234567890', 'admin@nusantaraplate.test',
  '$2y$10$yk3kjnltG/nV8qkD3041yuRHRHAHGoa5y/ZLuHCf.DitX5pycZ/9O', 'admin', 'aktif', '2026-06-02 09:00:00');
 
--- 5 user kontributor. Password semua: user12345 (tanggal daftar disebar beberapa bulan)
-INSERT INTO users (id, nama, username, alamat, telp, email, password, role, status, created_at) VALUES
-(2, 'Sari Wulandari', 'sari_w', 'Jl. Darmo Permai 12, Surabaya', '081311112222', 'sari@nusantaraplate.test',
- '$2y$10$oyv.b8.Iuv5ow66l.oWpj.ihk92./vWmlJLjBvPciL2Yo03/.wtfG', 'user', 'aktif', '2026-07-05 10:15:00'),
-(3, 'Bagus Pratama', 'bagus_p', 'Jl. Malioboro 45, Yogyakarta', '085722223333', 'bagus@nusantaraplate.test',
- '$2y$10$oyv.b8.Iuv5ow66l.oWpj.ihk92./vWmlJLjBvPciL2Yo03/.wtfG', 'user', 'aktif', '2026-08-11 14:20:00'),
-(4, 'Rina Marlina', 'rina_m', 'Jl. Sudirman 8, Padang', '+628123334444', 'rina@nusantaraplate.test',
- '$2y$10$oyv.b8.Iuv5ow66l.oWpj.ihk92./vWmlJLjBvPciL2Yo03/.wtfG', 'user', 'aktif', '2026-09-19 08:40:00'),
-(5, 'Dimas Saputra', 'dimas_s', 'Jl. Dhoho 21, Kediri', '081955556666', 'dimas@nusantaraplate.test',
- '$2y$10$oyv.b8.Iuv5ow66l.oWpj.ihk92./vWmlJLjBvPciL2Yo03/.wtfG', 'user', 'aktif', '2026-10-23 16:05:00'),
-(6, 'Ayu Lestari', 'ayu_l', 'Jl. Demang Lebar Daun 3, Palembang', '087766667777', 'ayu@nusantaraplate.test',
- '$2y$10$oyv.b8.Iuv5ow66l.oWpj.ihk92./vWmlJLjBvPciL2Yo03/.wtfG', 'user', 'aktif', '2026-11-28 11:30:00');
+INSERT INTO users (id, nama, username, alamat, telp, email, password, foto, role, status, created_at) VALUES
+(2, 'Elise Zakaria', 'elise_zakaria', 'Jl. Dhoho No. 45, Kota Kediri, Jawa Timur', '081345678901', 'zakaria_elise@example.com', '$2y$10$sBm0tJs4RVe1D0AiI4sYpe5LEg/0m16GoHIq0mTMMSeqPjFYcrxyW', 'avatar-elise.jpg', 'user', 'aktif', '2026-02-14 09:15:00'),
+(3, 'Anya Butler', 'anya_butler', 'Jl. Malioboro No. 22, Yogyakarta, DI Yogyakarta', '081567890123', 'anyabutler06@example.com', '$2y$10$sBm0tJs4RVe1D0AiI4sYpe5LEg/0m16GoHIq0mTMMSeqPjFYcrxyW', 'avatar-anya.jpg', 'user', 'aktif', '2026-03-19 14:20:00'),
+(4, 'Katie Fraser', 'katie_fraser', 'Jl. Sudirman No. 88, Padang, Sumatera Barat', '082178901234', 'katie.fraser@example.com', '$2y$10$sBm0tJs4RVe1D0AiI4sYpe5LEg/0m16GoHIq0mTMMSeqPjFYcrxyW', 'avatar-katie.jpg', 'user', 'aktif', '2026-04-08 11:05:00'),
+(5, 'Steven Maxwell', 'stevenmax', 'Jl. Ahmad Yani No. 17, Palembang, Sumatera Selatan', '085289012345', 'steven7@example.com', '$2y$10$sBm0tJs4RVe1D0AiI4sYpe5LEg/0m16GoHIq0mTMMSeqPjFYcrxyW', 'avatar-steven.jpg', 'user', 'aktif', '2026-05-21 16:40:00'),
+(6, 'Grace Franklin', 'grace69', 'Jl. Raya Ubud No. 12, Gianyar, Bali', '+6281901234567', 'grace.franklin@example.com', '$2y$10$sBm0tJs4RVe1D0AiI4sYpe5LEg/0m16GoHIq0mTMMSeqPjFYcrxyW', 'avatar-grace.jpg', 'user', 'aktif', '2026-06-12 10:00:00');
 
 -- 10 artikel resep (ditulis ulang dengan kata-kata sendiri)
 INSERT INTO articles (user_id, judul, daerah, kategori, ringkasan, asal_usul, bahan, langkah, porsi, waktu_masak, kesulitan, narasumber, status, views, created_at) VALUES

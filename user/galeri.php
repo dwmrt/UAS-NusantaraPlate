@@ -33,7 +33,7 @@ require ROOT_PATH . '/includes/panel_header.php';
     <?php foreach ($rows as $g): ?>
       <div class="col-sm-6 col-lg-4 col-xxl-3">
         <div class="np-card h-100 overflow-hidden d-flex flex-column">
-          <img src="<?= e(img_src($g['file_foto'], 'galeri', $g['nama_makanan'])) ?>" alt="<?= e($g['nama_makanan']) ?>" width="400" height="300" style="aspect-ratio:4/3;object-fit:cover;width:100%" loading="lazy">
+          <img src="<?= e(img_src($g['file_foto'], 'galeri', $g['nama_makanan'])) ?>" alt="<?= e($g['nama_makanan']) ?>" width="400" height="300" style="aspect-ratio:4/3;object-fit:cover;width:100%;height:auto;display:block" loading="lazy">
           <div class="p-3 d-flex flex-column flex-fill">
             <h2 class="h6 mb-1"><?= e($g['nama_makanan']) ?></h2>
             <small class="text-muted-np mb-2"><?= e($g['daerah']) ?> · <?= e($g['kategori']) ?></small>

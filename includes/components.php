@@ -12,7 +12,9 @@ function recipe_card(array $a, string $headingTag = 'h3'): string
     $desc = $a['ringkasan'] !== '' ? $a['ringkasan'] : excerpt($a['asal_usul'] ?? '', 110);
     ob_start(); ?>
     <article class="recipe-card">
-      <img class="thumb" src="<?= e(img_src($a['gambar'], 'artikel', $a['judul'])) ?>" alt="<?= e($a['judul']) ?>" width="400" height="300" loading="lazy">
+      <div class="recipe-media">
+        <img class="thumb" src="<?= e(img_src($a['gambar'], 'artikel', $a['judul'])) ?>" alt="<?= e($a['judul']) ?>" width="400" height="300" loading="lazy">
+      </div>
       <div class="body">
         <div class="d-flex flex-wrap gap-2">
           <span class="badge badge-daerah"><?= e($a['daerah']) ?></span>
@@ -40,7 +42,9 @@ function gallery_item(array $g): string
     <button type="button" class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightbox"
             data-src="<?= e($src) ?>" data-title="<?= e($g['nama_makanan']) ?>" data-desc="<?= e($g['deskripsi']) ?>"
             data-meta="<?= e($g['daerah'] . ' · ' . $g['kategori'] . ' · oleh ' . ($g['pengunggah'] ?? '-')) ?>">
-      <img src="<?= e($src) ?>" alt="<?= e($g['nama_makanan']) ?>" width="400" height="400" loading="lazy">
+      <span class="gallery-media">
+        <img src="<?= e($src) ?>" alt="<?= e($g['nama_makanan']) ?>" width="400" height="400" loading="lazy">
+      </span>
       <span class="caption d-block">
         <strong><?= e($g['nama_makanan']) ?></strong>
         <small><?= e($g['daerah']) ?> · <?= e($g['kategori']) ?></small>
