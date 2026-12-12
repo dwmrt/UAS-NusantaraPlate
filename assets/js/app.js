@@ -268,5 +268,30 @@
     porsi.addEventListener('change', render);
   }
 
+  /* ---------------- Tutup otomatis notifikasi sukses / info ---------------- */
+  document.querySelectorAll('.np-alert.alert-dismissible.alert-success, .np-alert.alert-dismissible.alert-info').forEach(el => {
+    let timer = null;
+    const close = () => {
+      if (!document.body.contains(el)) return;
+      if (window.bootstrap && bootstrap.Alert) {
+        bootstrap.Alert.getOrCreateInstance(el).close();
+      } else {
+        el.remove();
+      }
+    };
+    const start = () => { timer = setTimeout(close, 3500); };
+    const stop = () => { clearTimeout(timer); timer = null; };
+
+    el.addEventListener('mouseenter', stop);
+    el.addEventListener('mouseleave', start);
+    el.addEventListener('focusin', stop);
+    el.addEventListener('focusout', start);
+    el.addEventListener('closed.bs.alert', () => {
+      const wrap = el.parentElement;
+      if (wrap && wrap.matches('.container.pt-3') && !wrap.querySelector('.np-alert')) wrap.remove();
+    });
+    start();
+  });
+
   document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => window.print()));
 })();
