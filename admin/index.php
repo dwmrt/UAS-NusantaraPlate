@@ -75,7 +75,7 @@ foreach ($recentMsg as $m) {
 }
 usort($feedItems, fn($x, $y) => strcmp($y['date'], $x['date']));
 
-$jenisColors = ['#1E5641', '#A9532F', '#D99B26', '#1C2536', '#4B304D'];
+$jenisColors = ['#2E1F1A', '#A64B2A', '#D99B52', '#3E6251', '#7A4E2D'];
 
 $pageTitle = 'Dashboard Laporan';
 $activeMenu = 'a-dashboard';
@@ -122,9 +122,9 @@ require ROOT_PATH . '/includes/panel_header.php';
       <div class="dash-head">
         <h2>Tren Bulanan</h2>
         <div class="dash-legend" aria-hidden="true">
-          <span><i class="dash-dot" style="background:#1C2536"></i>User</span>
-          <span><i class="dash-dot" style="background:#A9532F"></i>Artikel</span>
-          <span><i class="dash-dot" style="background:#4B304D"></i>Galeri</span>
+          <span><i class="dash-dot" style="background:#2E1F1A"></i>User</span>
+          <span><i class="dash-dot" style="background:#A64B2A"></i>Artikel</span>
+          <span><i class="dash-dot" style="background:#7A4E2D"></i>Galeri</span>
         </div>
         <div class="dropdown">
           <button class="btn btn-pill-dark dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Export</button>
@@ -230,8 +230,8 @@ require ROOT_PATH . '/includes/panel_header.php';
       <div class="dash-head">
         <h2>Sebaran Daerah</h2>
         <div class="dash-legend">
-          <span><i class="dash-dot" style="background:#1C2536"></i><?= (int)$stat['daerah_aktif'] ?> daerah aktif</span>
-          <span><i class="dash-dot" style="background:#E4E0D8"></i><?= max(0, count(DAERAH_LIST) - (int)$stat['daerah_aktif']) ?> belum terisi</span>
+          <span><i class="dash-dot" style="background:#2E1F1A"></i><?= (int)$stat['daerah_aktif'] ?> daerah aktif</span>
+          <span><i class="dash-dot" style="background:#E6DDD3"></i><?= max(0, count(DAERAH_LIST) - (int)$stat['daerah_aktif']) ?> belum terisi</span>
         </div>
       </div>
       <?php if ($perDaerah): ?>
@@ -255,7 +255,7 @@ $extraScripts = <<<HTML
 <script>
 (function () {
   const D = $chartData;
-  const INK = '#5C6470', GRID = '#ECE8E1';
+  const INK = '#63554E', GRID = '#EAE2D8';
   Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
   Chart.defaults.color = INK;
 
@@ -266,9 +266,9 @@ $extraScripts = <<<HTML
       data: {
         labels: D.tren.labels,
         datasets: [
-          { label: 'User', data: D.tren.users, backgroundColor: '#1C2536', borderRadius: 4, maxBarThickness: 14 },
-          { label: 'Artikel', data: D.tren.art, backgroundColor: '#A9532F', borderRadius: 4, maxBarThickness: 14 },
-          { label: 'Galeri', data: D.tren.gal, backgroundColor: '#4B304D', borderRadius: 4, maxBarThickness: 14 },
+          { label: 'User', data: D.tren.users, backgroundColor: '#2E1F1A', borderRadius: 4, maxBarThickness: 14 },
+          { label: 'Artikel', data: D.tren.art, backgroundColor: '#A64B2A', borderRadius: 4, maxBarThickness: 14 },
+          { label: 'Galeri', data: D.tren.gal, backgroundColor: '#7A4E2D', borderRadius: 4, maxBarThickness: 14 },
         ],
       },
       options: {
@@ -276,7 +276,7 @@ $extraScripts = <<<HTML
         maintainAspectRatio: false,
         plugins: {
           legend: { display: false },
-          tooltip: { backgroundColor: '#1C2536', padding: 10 },
+          tooltip: { backgroundColor: '#2E1F1A', padding: 10 },
         },
         scales: {
           y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: GRID }, border: { display: false } },
@@ -307,7 +307,7 @@ $extraScripts = <<<HTML
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: '#1C2536',
+            backgroundColor: '#2E1F1A',
             padding: 10,
             callbacks: { label: c => ' ' + c.label + ': ' + c.parsed + ' resep' },
           },
@@ -324,8 +324,8 @@ $extraScripts = <<<HTML
         labels: D.daerah.labels,
         datasets: [{
           data: D.daerah.data,
-          backgroundColor: '#1C2536',
-          hoverBackgroundColor: '#A9532F',
+          backgroundColor: '#2E1F1A',
+          hoverBackgroundColor: '#A64B2A',
           borderRadius: { topRight: 5, bottomRight: 5 },
           borderSkipped: false,
           maxBarThickness: 22,
@@ -338,7 +338,7 @@ $extraScripts = <<<HTML
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: '#1C2536',
+            backgroundColor: '#2E1F1A',
             padding: 10,
             displayColors: false,
             callbacks: { label: c => c.parsed.x + ' artikel resep' },

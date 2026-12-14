@@ -22,7 +22,7 @@ Portal dokumentasi resep dan cerita kuliner tradisional Nusantara (proyek UAS Pe
 - **Export Laporan (`admin/export.php`)**: unduh data user dan artikel ke format **Excel (`.xls`)** maupun halaman cetak **PDF**.
 
 ### Tampilan & Keamanan
-- **Tema & Tipografi**: palet *Batik Nila & Kain Mori* (`#1C2536`, `#F9F8F6`, `#B85D3B`) dengan font **Berkshire Swash** (brand), **Lora** (judul), dan **Plus Jakarta Sans** (teks & grafik).
+- **Tema & Tipografi**: palet *Gerabah & Kopi Tubruk* (`#2E1F1A`, `#FBF7F2`, `#A64B2A`, `#E6AE6A`) dengan font **Berkshire Swash** (brand), **Lora** (judul), dan **Plus Jakarta Sans** (teks & grafik).
 - **Responsif 3 Mode**: Desktop (navbar horizontal dengan garis bawah mengikuti hover/fokus), Tablet (tombol cepat akun + tombol Menu), dan HP (sidebar geser dari samping), dilengkapi smooth scroll (Lenis) dan favicon SVG/PNG lintas browser.
 - **Keamanan**: password di-hash (`password_hash`), seluruh query memakai prepared statement (PDO), output di-escape, token CSRF di semua form, session timeout 30 menit, blokir login 15 menit setelah 5 kali gagal, validasi isi file unggahan (magic bytes), proteksi eksekusi script pada `uploads/.htaccess`, dan captcha gambar sekali pakai berbasis server.
 
@@ -30,7 +30,7 @@ Portal dokumentasi resep dan cerita kuliner tradisional Nusantara (proyek UAS Pe
 
 Desain antarmuka lengkap tersedia di Figma: [Nusantara Plate — UI Design System & Screens](https://www.figma.com/design/W8RNN9TuVn0vsNwlFGBHas)
 
-- **01 · Design System**: token warna lokal (*Batik Nila & Kain Mori*), skala tipografi, dan komponen siap pakai (`Button`, `Badge`, `Card/Recipe`, `Card/Gallery`, `Card/KPI Tile`).
+- **01 · Design System**: token warna lokal, skala tipografi, dan komponen siap pakai (`Button`, `Badge`, `Card/Recipe`, `Card/Gallery`, `Card/KPI Tile`).
 - **02 · Website Publik**: layar Beranda Desktop (1440px), Beranda Mobile (390px), dan Sidebar Geser Mobile (390px).
 - **03 · Dashboards**: layar Dashboard Admin Laporan (1440px) dan Dashboard User Studio Kontributor (1440px).
 
@@ -99,7 +99,7 @@ UAS-NusantaraPlate/
 │   ├── cek.php               Validasi live ketersediaan username & email
 │   └── captcha_img.php       Generator gambar captcha bergelombang (PHP GD)
 ├── assets/
-│   ├── css/style.css         Stylesheet tema Batik Nila & Kain Mori
+│   ├── css/style.css         Stylesheet tema Gerabah & Kopi Tubruk
 │   ├── js/app.js             Validasi form, crop foto profil, navbar indicator, lightbox, kalkulator porsi
 │   ├── js/motion.js          Smooth scroll (Lenis), animasi judul & kartu (GSAP/Motion)
 │   └── img/                  Motif SVG dan favicon (SVG, PNG 32px, Apple Touch Icon)

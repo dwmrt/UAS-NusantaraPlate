@@ -48,15 +48,15 @@ if ($format === 'excel') {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($judul) ?> · Nusantara Plate</title>
   <style>
-    body { font-family: Arial, sans-serif; color: #1C2536; margin: 24px; font-size: 12px; }
+    body { font-family: Arial, sans-serif; color: #2E1F1A; margin: 24px; font-size: 12px; }
     h1 { font-family: Georgia, serif; font-size: 20px; margin: 0 0 4px; }
-    p { color: #5C6470; margin: 0 0 16px; }
+    p { color: #63554E; margin: 0 0 16px; }
     table { width: 100%; border-collapse: collapse; }
-    th, td { border: 1px solid #E4E0D8 !important; padding: 6px 8px; text-align: left; vertical-align: top; }
-    th { background: #1C2536; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    tr:nth-child(even) td { background: #F9F8F6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    th, td { border: 1px solid #E6DDD3 !important; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: #2E1F1A; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    tr:nth-child(even) td { background: #FBF7F2; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .bar { margin-bottom: 16px; }
-    .bar button { background: #B85D3B; color: #fff; border: 0; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+    .bar button { background: #A64B2A; color: #fff; border: 0; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; }
     @media print { .bar { display: none; } body { margin: 0; } @page { size: landscape; margin: 12mm; } }
   </style>
 </head>

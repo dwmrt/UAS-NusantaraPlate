@@ -43,10 +43,10 @@ $renderMenu = function (array $menu) use ($activeMenu, $adminBadges) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($pageTitle) ?> · Nusantara Plate</title>
-  <link rel="icon" type="image/svg+xml" href="<?= e(url('assets/img/favicon.svg')) ?>?v=1">
-  <link rel="icon" type="image/png" sizes="32x32" href="<?= e(url('assets/img/favicon-32.png')) ?>?v=1">
-  <link rel="apple-touch-icon" sizes="180x180" href="<?= e(url('assets/img/apple-touch-icon.png')) ?>?v=1">
-  <meta name="theme-color" content="#1C2536">
+  <link rel="icon" type="image/svg+xml" href="<?= e(url('assets/img/favicon.svg')) ?>?v=5">
+  <link rel="icon" type="image/png" sizes="32x32" href="<?= e(url('assets/img/favicon-32.png')) ?>?v=5">
+  <link rel="apple-touch-icon" sizes="180x180" href="<?= e(url('assets/img/apple-touch-icon.png')) ?>?v=5">
+  <meta name="theme-color" content="#2E1F1A">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -55,7 +55,7 @@ $renderMenu = function (array $menu) use ($activeMenu, $adminBadges) {
   <?php if (!empty($useDataTables)): ?>
   <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
   <?php endif; ?>
-  <link href="<?= e(url('assets/css/style.css')) ?>?v=29" rel="stylesheet">
+  <link href="<?= e(url('assets/css/style.css')) ?>?v=33" rel="stylesheet">
   <script>window.NP_BASE = <?= json_encode(BASE_URL) ?>;</script>
 </head>
 <body class="panel-body">

@@ -9,8 +9,8 @@ header('Cache-Control: public, max-age=3600');
 $t = mb_substr(trim((string)($_GET['t'] ?? 'Nusantara Plate')), 0, 40);
 $esc = fn($s) => htmlspecialchars($s, ENT_QUOTES | ENT_XML1, 'UTF-8');
 $palettes = [
-    ['#B85D3B', '#F3E3D9'], ['#1C2536', '#E4E0D8'], ['#7A5236', '#F1E7DA'],
-    ['#4F6B5A', '#E3EBE2'], ['#8E3B2E', '#F4DFD8'], ['#3D4F6E', '#E2E7EF'],
+    ['#A64B2A', '#F6E6DB'], ['#2E1F1A', '#EAE1DC'], ['#7A4E2D', '#F3E8DE'],
+    ['#3E6251', '#E3ECE7'], ['#8C3D21', '#F5E1D6'], ['#5C463C', '#ECE5E0'],
 ];
 [$fg, $bg] = $palettes[abs(crc32($t)) % count($palettes)];
 // Ukuran huruf menyesuaikan panjang nama agar tidak keluar dari bingkai 800px
@@ -20,7 +20,7 @@ if (!empty($_GET['avatar'])) {
     $words = preg_split('/\s+/', $t);
     $ini = mb_strtoupper(mb_substr($words[0] ?? 'N', 0, 1) . mb_substr($words[1] ?? '', 0, 1));
     echo '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="' . $fg . '"/>'
-       . '<text x="50" y="50" dy=".35em" text-anchor="middle" font-family="Georgia,serif" font-size="40" fill="#F9F8F6">' . $esc($ini) . '</text></svg>';
+       . '<text x="50" y="50" dy=".35em" text-anchor="middle" font-family="Georgia,serif" font-size="40" fill="#FBF7F2">' . $esc($ini) . '</text></svg>';
     exit;
 }
 ?>

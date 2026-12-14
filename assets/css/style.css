@@ -1,25 +1,25 @@
 /* =========================================================
-   Nusantara Plate — Tema "Batik Nila & Kain Mori"
+   Nusantara Plate — Tema "Gerabah & Kopi Tubruk"
    ========================================================= */
 :root {
   color-scheme: light;
-  --mori: #F9F8F6;
-  /* background utama */
-  --nila: #1C2536;
-  /* teks utama, navbar, footer */
-  --sogan: #B85D3B;
-  /* aksen / CTA */
-  --sogan-dark: #9C4C2F;
-  --sogan-text: #A9532F;
-  /* Sogan untuk teks kecil: 4.99:1 di Mori (AA) */
-  --sogan-light: #E69B7C;
-  /* Sogan terang di latar Nila: 6.83:1 (AA) */
+  --mori: #FBF7F2;
+  /* background utama (Kertas Gading) */
+  --nila: #2E1F1A;
+  /* teks utama, navbar, footer (Kopi Tubruk) */
+  --sogan: #A64B2A;
+  /* aksen / CTA (Terakota Gerabah: 5.74:1 dg putih, AA) */
+  --sogan-dark: #8C3D21;
+  --sogan-text: #944123;
+  /* Gerabah untuk teks kecil: 6.40:1 di Kertas Gading (AA) */
+  --sogan-light: #E6AE6A;
+  /* Gula Aren cerah di latar Kopi Tubruk: 7.99:1 (AAA) */
   --putih: #FFFFFF;
   /* kartu */
-  --krem: #E4E0D8;
-  /* border */
-  --abu-nila: #5C6470;
-  /* teks sekunder */
+  --krem: #E6DDD3;
+  /* border (Kertas Tua) */
+  --abu-nila: #63554E;
+  /* teks sekunder (Cokelat Kelabu: 6.73:1, AA) */
   --radius: 12px;
   --font-brand: 'Berkshire Swash', Georgia, serif;
   --font-serif: 'Lora', Georgia, serif;
@@ -29,9 +29,9 @@
   --bs-body-color: var(--nila);
   --bs-body-font-family: var(--font-sans);
   --bs-border-color: var(--krem);
-  --bs-link-color-rgb: 169, 83, 47;
-  --bs-link-hover-color-rgb: 156, 76, 47;
-  --bs-primary-rgb: 184, 93, 59;
+  --bs-link-color-rgb: 148, 65, 35;
+  --bs-link-hover-color-rgb: 140, 61, 33;
+  --bs-primary-rgb: 166, 75, 42;
 }
 
 html {
@@ -149,7 +149,7 @@ img {
 }
 
 .btn-nila:hover {
-  background: #2b3850;
+  background: #422E27;
   color: #fff;
 }
 
@@ -525,7 +525,7 @@ img {
 }
 
 .editorial-lead {
-  color: #D5DCE6;
+  color: #DFD5CE;
   font-size: 1rem;
   max-width: 34rem;
 }
@@ -579,7 +579,7 @@ img {
 }
 
 .editorial-list p {
-  color: #D5DCE6;
+  color: #DFD5CE;
   font-size: .95rem;
   margin: 0 0 .5rem;
 }
@@ -917,7 +917,7 @@ html:not(.motion-on) .gallery-item:hover img {
 .form-control:focus,
 .form-select:focus {
   border-color: var(--sogan);
-  box-shadow: 0 0 0 .2rem rgba(184, 93, 59, .15);
+  box-shadow: 0 0 0 .2rem rgba(166, 75, 42, .15);
 }
 
 .form-label {
@@ -966,7 +966,7 @@ form.js-validate .form-control::placeholder {
 form.js-validate .form-control:focus,
 form.js-validate .form-select:focus {
   border-color: var(--sogan);
-  box-shadow: 0 0 0 .2rem rgba(184, 93, 59, .18);
+  box-shadow: 0 0 0 .2rem rgba(166, 75, 42, .18);
 }
 
 form.js-validate .form-control:disabled {
@@ -1558,20 +1558,22 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   text-decoration: none;
   transition: transform .2s ease, filter .2s ease;
 }
+
 .kpi-tile:hover {
   color: #fff;
   transform: translateY(-2px);
   filter: brightness(1.06);
 }
-.kpi-tile-sogan   { background: #A9532F; }
-.kpi-tile-daun    { background: #1E5641; }
-.kpi-tile-nila    { background: #1C2536; }
-.kpi-tile-manggis { background: #4B304D; }
+.kpi-tile-sogan   { background: #A64B2A; }
+.kpi-tile-daun    { background: #3E6251; }
+.kpi-tile-nila    { background: #2E1F1A; }
+.kpi-tile-manggis { background: #7A4E2D; }
 .kpi-tile-label {
   font-size: .82rem;
   font-weight: 500;
   color: rgba(255, 255, 255, .86);
 }
+
 .kpi-tile-value {
   font-family: var(--font-serif);
   font-size: clamp(1.7rem, 2.6vw, 2.15rem);
@@ -1580,6 +1582,7 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   letter-spacing: -.01em;
   font-variant-numeric: tabular-nums;
 }
+
 .kpi-tile-sub {
   font-size: .78rem;
   color: rgba(255, 255, 255, .8);
@@ -1596,6 +1599,7 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   flex-direction: column;
   height: 100%;
 }
+
 .dash-head {
   display: flex;
   align-items: center;
@@ -1604,10 +1608,12 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   flex-wrap: wrap;
   margin-bottom: 1rem;
 }
+
 .dash-head h2 {
   font-size: 1.1rem;
   margin: 0;
 }
+
 .dash-legend {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1616,11 +1622,13 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   font-size: .78rem;
   color: var(--abu-nila);
 }
+
 .dash-legend span {
   display: inline-flex;
   align-items: center;
   gap: .35rem;
 }
+
 .dash-dot {
   width: 8px;
   height: 8px;
@@ -1628,6 +1636,7 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   display: inline-block;
   flex-shrink: 0;
 }
+
 .btn-pill-dark,
 .btn-pill-outline {
   display: inline-flex;
@@ -1639,30 +1648,50 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   line-height: 1.2;
   padding: .42rem .9rem;
 }
+
 .btn-pill-dark {
   background: var(--nila);
   border: 1px solid var(--nila);
   color: #fff;
 }
-.btn-pill-dark:hover, .btn-pill-dark:focus, .btn-pill-dark.show {
-  background: #2b3850;
-  border-color: #2b3850;
+
+.btn-pill-dark:hover,
+.btn-pill-dark:focus,
+.btn-pill-dark.show {
+  background: #422E27;
+  border-color: #422E27;
   color: #fff;
 }
+
 .btn-pill-outline {
   background: var(--putih);
   border: 1px solid var(--krem);
   color: var(--nila);
 }
-.btn-pill-outline:hover, .btn-pill-outline:focus {
+
+.btn-pill-outline:hover,
+.btn-pill-outline:focus {
   border-color: var(--sogan);
   color: var(--sogan-text);
   background: var(--putih);
 }
 
-.chart-box { position: relative; height: 245px; }
-.chart-box-sm { position: relative; height: 185px; }
-.doughnut-wrap { position: relative; max-width: 185px; margin: 0 auto .9rem; }
+.chart-box {
+  position: relative;
+  height: 245px;
+}
+
+.chart-box-sm {
+  position: relative;
+  height: 185px;
+}
+
+.doughnut-wrap {
+  position: relative;
+  max-width: 185px;
+  margin: 0 auto .9rem;
+}
+
 .doughnut-center {
   position: absolute;
   inset: 0;
@@ -1673,6 +1702,7 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   pointer-events: none;
   text-align: center;
 }
+
 .doughnut-center strong {
   font-family: var(--font-serif);
   font-size: 1.6rem;
@@ -1680,11 +1710,13 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   color: var(--nila);
   font-variant-numeric: tabular-nums;
 }
+
 .doughnut-center span {
   font-size: .74rem;
   color: var(--abu-nila);
   margin-top: .15rem;
 }
+
 .legend-grid {
   list-style: none;
   padding: 0;
@@ -1694,6 +1726,7 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   gap: .45rem .65rem;
   font-size: .78rem;
 }
+
 .legend-grid li {
   display: flex;
   align-items: center;
@@ -1709,6 +1742,7 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   flex-direction: column;
   gap: .65rem;
 }
+
 .tx-row {
   display: flex;
   align-items: center;
@@ -1716,6 +1750,7 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   gap: .5rem;
   font-size: .84rem;
 }
+
 .tx-title {
   color: var(--nila);
   text-decoration: none;
@@ -1723,7 +1758,11 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   min-width: 0;
   flex: 1;
 }
-.tx-title:hover { color: var(--sogan-text); }
+
+.tx-title:hover {
+  color: var(--sogan-text);
+}
+
 .tx-pill {
   font-size: .68rem;
   font-weight: 600;
@@ -1735,6 +1774,7 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   white-space: nowrap;
   flex-shrink: 0;
 }
+
 .tx-val {
   font-weight: 600;
   color: var(--abu-nila);
@@ -1749,6 +1789,7 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   gap: .45rem;
   margin-bottom: 1rem;
 }
+
 .ticket-pill {
   border: 1px solid var(--krem);
   background: var(--putih);
@@ -1759,12 +1800,17 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   font-weight: 500;
   transition: background-color .2s, color .2s, border-color .2s;
 }
-.ticket-pill:hover { border-color: var(--nila); }
+
+.ticket-pill:hover {
+  border-color: var(--nila);
+}
+
 .ticket-pill.active {
   background: var(--nila);
   border-color: var(--nila);
   color: #fff;
 }
+
 .ticket-row {
   display: flex;
   align-items: center;
@@ -1773,8 +1819,15 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   border-bottom: 1px solid var(--krem);
   font-size: .86rem;
 }
-.ticket-row:last-child { border-bottom: 0; padding-bottom: 0; }
-.ticket-row:first-child { padding-top: 0; }
+
+.ticket-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.ticket-row:first-child {
+  padding-top: 0;
+}
 
 /* ---------- Dashboard User (Studio Kontributor) ---------- */
 .creator-banner {
@@ -1786,6 +1839,7 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   overflow: hidden;
   isolation: isolate;
 }
+
 .creator-banner::before {
   content: "";
   position: absolute;
@@ -1796,6 +1850,7 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   background-size: 340px;
   opacity: .09;
 }
+
 .creator-avatar {
   width: 64px;
   height: 64px;
@@ -1803,24 +1858,31 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   object-fit: cover;
   border: 2px solid var(--sogan-light);
 }
+
 .creator-name {
   font-family: var(--font-serif);
   color: #fff;
   font-size: clamp(1.3rem, 2.4vw, 1.65rem);
 }
+
 .creator-meta {
-  color: #D5DCE6;
+  color: #DFD5CE;
   font-size: .88rem;
 }
+
 .creator-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
   border-top: 1px solid rgba(255, 255, 255, .14);
 }
+
 @media (max-width: 767.98px) {
-  .creator-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .creator-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
+
 .creator-stat {
   color: #fff;
   text-decoration: none;
@@ -1829,10 +1891,12 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   border-radius: 10px;
   transition: background-color .2s;
 }
+
 .creator-stat:hover {
   color: #fff;
   background: rgba(255, 255, 255, .07);
 }
+
 .creator-stat strong {
   display: block;
   font-family: var(--font-serif);
@@ -1842,10 +1906,11 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   color: var(--sogan-light);
   font-variant-numeric: tabular-nums;
 }
+
 .creator-stat span {
   display: block;
   font-size: .82rem;
-  color: #D5DCE6;
+  color: #DFD5CE;
   margin-top: .15rem;
 }
 
@@ -1856,8 +1921,16 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   padding: .9rem 0;
   border-bottom: 1px solid var(--krem);
 }
-.my-recipe-row:first-child { padding-top: 0; }
-.my-recipe-row:last-child { padding-bottom: 0; border-bottom: 0; }
+
+.my-recipe-row:first-child {
+  padding-top: 0;
+}
+
+.my-recipe-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
 .my-recipe-thumb {
   position: relative;
   width: 96px;
@@ -1868,6 +1941,7 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   background: var(--mori);
   display: block;
 }
+
 .my-recipe-thumb img {
   position: absolute;
   inset: 0;
@@ -1877,17 +1951,30 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   display: block;
   transition: transform .3s ease;
 }
-.my-recipe-row:hover .my-recipe-thumb img { transform: scale(1.05); }
+
+.my-recipe-row:hover .my-recipe-thumb img {
+  transform: scale(1.05);
+}
+
 @media (max-width: 575.98px) {
-  .my-recipe-thumb { width: 72px; }
+  .my-recipe-thumb {
+    width: 72px;
+  }
 }
 
 .creator-comment {
   padding: .8rem 0;
   border-bottom: 1px solid var(--krem);
 }
-.creator-comment:first-child { padding-top: 0; }
-.creator-comment:last-child { padding-bottom: 0; border-bottom: 0; }
+
+.creator-comment:first-child {
+  padding-top: 0;
+}
+
+.creator-comment:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
 
 .creator-fav-row {
   display: flex;
@@ -1896,9 +1983,19 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   padding: .6rem 0;
   border-bottom: 1px solid var(--krem);
 }
-.creator-fav-row:first-child { padding-top: 0; }
-.creator-fav-row:last-child { padding-bottom: 0; border-bottom: 0; }
-.creator-fav-row:hover .fw-medium { color: var(--sogan-text) !important; }
+
+.creator-fav-row:first-child {
+  padding-top: 0;
+}
+
+.creator-fav-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.creator-fav-row:hover .fw-medium {
+  color: var(--sogan-text) !important;
+}
 
 .user-gal-mini {
   display: flex;
@@ -1910,7 +2007,11 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   height: 100%;
   transition: border-color .2s;
 }
-.user-gal-mini:hover { border-color: var(--sogan); }
+
+.user-gal-mini:hover {
+  border-color: var(--sogan);
+}
+
 .user-gal-mini-media {
   position: relative;
   display: block;
@@ -1919,9 +2020,11 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   overflow: hidden;
   background: var(--mori);
 }
+
 .user-gal-mini-media.is-wide {
   aspect-ratio: 4/3;
 }
+
 .user-gal-mini-media img {
   position: absolute;
   inset: 0;
@@ -1931,7 +2034,11 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   display: block;
   transition: transform .3s ease;
 }
-.user-gal-mini:hover .user-gal-mini-media img { transform: scale(1.05); }
+
+.user-gal-mini:hover .user-gal-mini-media img {
+  transform: scale(1.05);
+}
+
 .user-gal-mini-cap {
   display: block;
   padding: .55rem .7rem;
@@ -1957,13 +2064,13 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   display: grid;
   place-items: center;
   font-size: 1.2rem;
-  background: #F3E3D9;
+  background: #F6E6DB;
   color: var(--sogan);
   flex-shrink: 0;
 }
 
 .stat-card .icon.nila {
-  background: #E2E7EF;
+  background: #EAE1DC;
   color: var(--nila);
 }
 
@@ -2124,13 +2231,13 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   display: grid;
   place-items: center;
   font-size: 1.2rem;
-  background: #F3E3D9;
+  background: #F6E6DB;
   color: var(--sogan);
   flex-shrink: 0;
 }
 
 .stat-card .icon.nila {
-  background: #E2E7EF;
+  background: #EAE1DC;
   color: var(--nila);
 }
 
@@ -2368,11 +2475,11 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
 }
 
 .cropper-zoom:focus::-webkit-slider-thumb {
-  box-shadow: 0 0 0 1px #fff, 0 0 0 .25rem rgba(184, 93, 59, .25);
+  box-shadow: 0 0 0 1px #fff, 0 0 0 .25rem rgba(166, 75, 42, .25);
 }
 
 .cropper-zoom:focus::-moz-range-thumb {
-  box-shadow: 0 0 0 1px #fff, 0 0 0 .25rem rgba(184, 93, 59, .25);
+  box-shadow: 0 0 0 1px #fff, 0 0 0 .25rem rgba(166, 75, 42, .25);
 }
 
 .cropper-hint {
