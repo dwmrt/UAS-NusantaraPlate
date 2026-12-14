@@ -73,7 +73,7 @@ Captcha pada form Daftar dan Contact Us berupa gambar 6 karakter bergelombang ya
 | Peran | Email | Password |
 |---|---|---|
 | Admin | `admin@nusantaraplate.test` | `admin12345` |
-| User | `zakaria_elise@example.com` (juga `anyabutler06@`, `katie.fraser@`, `steven7@`, `grace.franklin@`) | sesuai hash di `database.sql` |
+| User | `zakaria_elise@example.com` (juga `anyabutler06@example.com`, `katie.fraser@example.com`, `steven7@example.com`, `grace.franklin@example.com`) | `user12345` |
 
 Akun admin pertama dibuat lewat `database.sql`. Pendaftaran melalui halaman Daftar selalu menghasilkan role `user`.
 

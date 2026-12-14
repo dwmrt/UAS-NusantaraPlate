@@ -111,12 +111,13 @@ INSERT INTO users (id, nama, username, alamat, telp, email, password, role, stat
 (1, 'Admin Nusantara', 'admin', 'Surabaya, Jawa Timur', '081234567890', 'admin@nusantaraplate.test',
  '$2y$10$yk3kjnltG/nV8qkD3041yuRHRHAHGoa5y/ZLuHCf.DitX5pycZ/9O', 'admin', 'aktif', '2026-06-02 09:00:00');
 
+-- 5 user kontributor demo. Password semua: user12345
 INSERT INTO users (id, nama, username, alamat, telp, email, password, foto, role, status, created_at) VALUES
-(2, 'Elise Zakaria', 'elise_zakaria', 'Kota Kediri, Jawa Timur', '081345678901', 'zakaria_elise@example.com', '$2y$10$sBm0tJs4RVe1D0AiI4sYpe5LEg/0m16GoHIq0mTMMSeqPjFYcrxyW', 'avatar-elise.jpg', 'user', 'aktif', '2026-02-14 09:15:00'),
-(3, 'Anya Butler', 'anya_butler', 'Yogyakarta, DI Yogyakarta', '081567890123', 'anyabutler06@example.com', '$2y$10$sBm0tJs4RVe1D0AiI4sYpe5LEg/0m16GoHIq0mTMMSeqPjFYcrxyW', 'avatar-anya.jpg', 'user', 'aktif', '2026-03-19 14:20:00'),
-(4, 'Katie Fraser', 'katie_fraser', 'Padang, Sumatera Barat', '082178901234', 'katie.fraser@example.com', '$2y$10$sBm0tJs4RVe1D0AiI4sYpe5LEg/0m16GoHIq0mTMMSeqPjFYcrxyW', 'avatar-katie.jpg', 'user', 'aktif', '2026-04-08 11:05:00'),
-(5, 'Steven Maxwell', 'stevenmax', 'Palembang, Sumatera Selatan', '085289012345', 'steven7@example.com', '$2y$10$sBm0tJs4RVe1D0AiI4sYpe5LEg/0m16GoHIq0mTMMSeqPjFYcrxyW', 'avatar-steven.jpg', 'user', 'aktif', '2026-05-21 16:40:00'),
-(6, 'Grace Franklin', 'grace69', 'Gianyar, Bali', '+6281901234567', 'grace.franklin@example.com', '$2y$10$sBm0tJs4RVe1D0AiI4sYpe5LEg/0m16GoHIq0mTMMSeqPjFYcrxyW', 'avatar-grace.jpg', 'user', 'aktif', '2026-06-12 10:00:00');
+(2, 'Elise Zakaria', 'elise_zakaria', 'Kota Kediri, Jawa Timur', '081345678901', 'zakaria_elise@example.com', '$2y$10$oyv.b8.Iuv5ow66l.oWpj.ihk92./vWmlJLjBvPciL2Yo03/.wtfG', 'avatar-elise.jpg', 'user', 'aktif', '2026-02-14 09:15:00'),
+(3, 'Anya Butler', 'anya_butler', 'Yogyakarta, DI Yogyakarta', '081567890123', 'anyabutler06@example.com', '$2y$10$oyv.b8.Iuv5ow66l.oWpj.ihk92./vWmlJLjBvPciL2Yo03/.wtfG', 'avatar-anya.jpg', 'user', 'aktif', '2026-03-19 14:20:00'),
+(4, 'Katie Fraser', 'katie_fraser', 'Padang, Sumatera Barat', '082178901234', 'katie.fraser@example.com', '$2y$10$oyv.b8.Iuv5ow66l.oWpj.ihk92./vWmlJLjBvPciL2Yo03/.wtfG', 'avatar-katie.jpg', 'user', 'aktif', '2026-04-08 11:05:00'),
+(5, 'Steven Maxwell', 'stevenmax', 'Palembang, Sumatera Selatan', '085289012345', 'steven7@example.com', '$2y$10$oyv.b8.Iuv5ow66l.oWpj.ihk92./vWmlJLjBvPciL2Yo03/.wtfG', 'avatar-steven.jpg', 'user', 'aktif', '2026-05-21 16:40:00'),
+(6, 'Grace Franklin', 'grace69', 'Gianyar, Bali', '+6281901234567', 'grace.franklin@example.com', '$2y$10$oyv.b8.Iuv5ow66l.oWpj.ihk92./vWmlJLjBvPciL2Yo03/.wtfG', 'avatar-grace.jpg', 'user', 'aktif', '2026-06-12 10:00:00');
 
 -- 10 artikel resep (ditulis ulang dengan kata-kata sendiri)
 INSERT INTO articles (user_id, judul, daerah, kategori, ringkasan, asal_usul, bahan, langkah, porsi, waktu_masak, kesulitan, narasumber, status, views, created_at) VALUES
