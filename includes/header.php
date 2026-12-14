@@ -31,7 +31,7 @@ $nav = [
   <?php if (!empty($useDataTables)): ?>
   <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
   <?php endif; ?>
-  <link href="<?= e(url('assets/css/style.css')) ?>?v=33" rel="stylesheet">
+  <link href="<?= e(url('assets/css/style.css')) ?>?v=34" rel="stylesheet">
   <script>window.NP_BASE = <?= json_encode(BASE_URL) ?>;</script>
   <script>
     // Sembunyikan judul & kartu sampai motion.js siap, supaya tidak berkedip.

@@ -936,6 +936,12 @@ html:not(.motion-on) .gallery-item:hover img {
   color: var(--abu-nila);
 }
 
+/* Sembunyikan ikon mata bawaan Microsoft Edge agar tidak ganda dengan tombol .btn-toggle-pass */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
 /* ---------- Isian form data (semua form.js-validate) ----------
    Latar putih dan garis tepi tegas (#8C857B: 3,6:1 terhadap putih, batas isian terlihat jelas),
    tinggi 52px agar mudah diketuk, label tebal dengan tanda * merah untuk isian wajib. */
@@ -1564,10 +1570,23 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   transform: translateY(-2px);
   filter: brightness(1.06);
 }
-.kpi-tile-sogan   { background: #A64B2A; }
-.kpi-tile-daun    { background: #3E6251; }
-.kpi-tile-nila    { background: #2E1F1A; }
-.kpi-tile-manggis { background: #7A4E2D; }
+
+.kpi-tile-sogan {
+  background: #A64B2A;
+}
+
+.kpi-tile-daun {
+  background: #3E6251;
+}
+
+.kpi-tile-nila {
+  background: #2E1F1A;
+}
+
+.kpi-tile-manggis {
+  background: #7A4E2D;
+}
+
 .kpi-tile-label {
   font-size: .82rem;
   font-weight: 500;
