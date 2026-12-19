@@ -35,6 +35,10 @@ class NusantaraPlateTest extends TestCase
 
         $this->get('/kontributor/tidak_ada_user_xyz')
             ->assertStatus(404);
+
+        $this->get('/halaman-tidak-ditemukan-xyz')
+            ->assertStatus(404)
+            ->assertSee('Halaman tidak ditemukan');
     }
 
     public function test_api_captcha_and_placeholder_work(): void
@@ -70,7 +74,9 @@ class NusantaraPlateTest extends TestCase
             $this->actingAs($user)->get($uri)->assertStatus(200);
         }
 
-        $this->actingAs($user)->get('/admin')->assertStatus(403);
+        $this->actingAs($user)->get('/admin')
+            ->assertStatus(403)
+            ->assertSee('Akses terbatas');
     }
 
     public function test_admin_can_access_all_admin_pages_and_exports(): void
