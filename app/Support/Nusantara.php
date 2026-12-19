@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Session;
 class Nusantara
 {
     public const ARTICLE_CARD_SELECT = 'a.id, a.judul, a.daerah, a.kategori, a.ringkasan, a.asal_usul, a.gambar, a.waktu_masak,
-        a.kesulitan, a.views, a.created_at, u.nama AS penulis,
+        a.kesulitan, a.views, a.created_at, u.nama AS penulis, u.username AS penulis_username,
         (SELECT ROUND(AVG(c.rating),1) FROM comments c WHERE c.article_id = a.id) AS rating';
 
     public static function tanggal(?string $datetime, bool $withTime = false): string

@@ -30,10 +30,10 @@
       @if ($a->ringkasan)<p class="lead text-muted-np">{{ $a->ringkasan }}</p>@endif
 
       <div class="d-flex flex-wrap align-items-center gap-3 mb-4 text-muted-np small">
-        <span class="d-flex align-items-center gap-2">
+        <a class="author-link d-inline-flex align-items-center gap-2" href="{{ route('contributors.show', $a->penulis_username) }}">
           <img src="{{ Nusantara::avatarSrc($a->penulis_foto, $a->penulis) }}" class="avatar-sm" alt="" width="30" height="30">
-          Ditulis oleh <strong class="text-body">{{ $a->penulis }}</strong>
-        </span>
+          <span>Ditulis oleh <strong class="text-body">{{ $a->penulis }}</strong></span>
+        </a>
         <span>{{ Nusantara::tanggal($a->created_at) }}</span>
         <span><i class="fa-regular fa-eye me-1" aria-hidden="true"></i>{{ number_format((int) $a->views, 0, ',', '.') }} kali dibaca</span>
         @if ($avg)<span><i class="fa-solid fa-star stars me-1" aria-hidden="true"></i>{{ $avg }} dari 5 ({{ count($comments) }} ulasan)</span>@endif
@@ -57,6 +57,32 @@
           </button>
         </form>
         <button class="btn btn-outline-np" type="button" data-print><i class="fa-solid fa-print me-2" aria-hidden="true"></i>Cetak Resep</button>
+        <div class="dropdown d-inline-block">
+          <button class="btn btn-outline-np dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fa-solid fa-share-nodes me-2" aria-hidden="true"></i>Bagikan
+          </button>
+          <ul class="dropdown-menu">
+            <li>
+              <button
+                class="dropdown-item js-copy-link"
+                type="button"
+                data-url="{{ route('articles.show', $a->id) }}"
+              >
+                <i class="fa-regular fa-copy me-2" aria-hidden="true"></i>Salin tautan resep
+              </button>
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                href="https://wa.me/?text={{ rawurlencode('Resep ' . $a->judul . ' (' . $a->daerah . ') di Nusantara Plate: ' . route('articles.show', $a->id)) }}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="fa-brands fa-whatsapp me-2" aria-hidden="true"></i>Bagikan ke WhatsApp
+              </a>
+            </li>
+          </ul>
+        </div>
         @if ($canEdit)
           <a class="btn btn-outline-np" href="{{ ($me->isAdmin() && $me->id != $a->user_id) ? route('admin.articles.edit', $a->id) : route('user.articles.edit', $a->id) }}">
             <i class="fa-solid fa-pen me-2" aria-hidden="true"></i>Edit
@@ -71,7 +97,7 @@
       </section>
 
       <section id="bahan" class="mb-5">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-2">
           <h2 class="h3 mb-0">Bahan</h2>
           <div class="d-flex align-items-center gap-2 no-print">
             <label for="porsiInput" class="small text-muted-np mb-0">Hitung untuk</label>
@@ -83,8 +109,19 @@
             <span class="small text-muted-np">porsi</span>
           </div>
         </div>
-        <ul class="ingredient-list">
-          @foreach ($bahan as $b)<li data-text="{{ $b }}"><span>{{ $b }}</span></li>@endforeach
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 no-print">
+          <small class="text-muted-np" id="bahanProgress" aria-live="polite">Centang bahan yang sudah disiapkan (0 dari {{ count($bahan) }} siap)</small>
+          <button type="button" class="btn btn-sm btn-link text-accent p-0 d-none" id="btnResetBahan">Reset ceklis</button>
+        </div>
+        <ul class="ingredient-list ingredient-checklist" data-total="{{ count($bahan) }}">
+          @foreach ($bahan as $idx => $b)
+            <li data-text="{{ $b }}">
+              <label class="ingredient-check" for="bahan-{{ $idx }}">
+                <input type="checkbox" class="ingredient-checkbox no-print" id="bahan-{{ $idx }}">
+                <span class="ingredient-text">{{ $b }}</span>
+              </label>
+            </li>
+          @endforeach
         </ul>
       </section>
 
@@ -126,10 +163,12 @@
         @endif
         @foreach ($comments as $c)
           <div class="comment d-flex gap-3">
-            <img src="{{ Nusantara::avatarSrc($c->foto, $c->nama) }}" class="avatar-md" alt="" width="46" height="46">
+            <a href="{{ route('contributors.show', $c->username) }}" class="flex-shrink-0" aria-label="Lihat profil {{ $c->nama }}">
+              <img src="{{ Nusantara::avatarSrc($c->foto, $c->nama) }}" class="avatar-md" alt="" width="46" height="46">
+            </a>
             <div class="flex-fill min-w-0">
               <div class="d-flex flex-wrap align-items-center gap-2">
-                <strong>{{ $c->nama }}</strong>
+                <a href="{{ route('contributors.show', $c->username) }}" class="author-link fw-semibold text-body">{{ $c->nama }}</a>
                 <span class="stars" aria-label="{{ (int) $c->rating }} dari 5 bintang">{{ str_repeat('★', (int) $c->rating) }}<span class="text-muted-np opacity-50">{{ str_repeat('★', 5 - (int) $c->rating) }}</span></span>
                 <small class="text-muted-np">{{ Nusantara::tanggal($c->created_at, true) }}</small>
                 @if ($me && ($me->isAdmin() || $me->id == $c->user_id))

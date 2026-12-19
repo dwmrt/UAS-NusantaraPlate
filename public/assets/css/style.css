@@ -1185,6 +1185,102 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   flex-shrink: 0;
 }
 
+.ingredient-list.ingredient-checklist li {
+  padding: 0;
+}
+
+.ingredient-list.ingredient-checklist li::before {
+  display: none;
+}
+
+.ingredient-check {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  width: 100%;
+  padding: .62rem .35rem;
+  margin: 0;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color .15s ease;
+}
+
+.ingredient-check:hover {
+  background: rgba(166, 75, 42, .05);
+}
+
+.ingredient-checkbox {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: .22rem;
+  flex-shrink: 0;
+  accent-color: var(--sogan);
+  cursor: pointer;
+}
+
+.ingredient-list.ingredient-checklist li.is-checked .ingredient-text {
+  text-decoration: line-through;
+  color: var(--abu-nila);
+}
+
+@media print {
+  .ingredient-list.ingredient-checklist li::before {
+    display: block;
+  }
+
+  .ingredient-list.ingredient-checklist li.is-checked .ingredient-text {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+
+/* Profil publik kontributor */
+.author-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.author-link:hover,
+.author-link:focus-visible {
+  color: var(--sogan-text);
+  text-decoration: underline;
+}
+
+.author-link:hover strong {
+  color: var(--sogan-text) !important;
+}
+
+.contributor-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--putih);
+  box-shadow: 0 4px 14px rgba(46, 31, 26, .14);
+}
+
+.contributor-bio {
+  max-width: 62ch;
+  color: var(--nila);
+}
+
+.contributor-stat {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.contributor-stat strong {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--sogan-text);
+}
+
+.contributor-stat span {
+  font-size: .8rem;
+  color: var(--abu-nila);
+}
+
 .step-list {
   counter-reset: step;
   list-style: none;

@@ -621,7 +621,20 @@
       lb.querySelector('.lightbox-img').alt = b.dataset.title;
       lb.querySelector('.modal-title').textContent = b.dataset.title;
       lb.querySelector('.lb-desc').textContent = b.dataset.desc;
-      lb.querySelector('.lb-meta').textContent = b.dataset.meta;
+      const metaEl = lb.querySelector('.lb-meta');
+      metaEl.textContent = b.dataset.meta || '';
+      if (b.dataset.author) {
+        metaEl.appendChild(document.createTextNode(' · oleh '));
+        if (b.dataset.authorUrl) {
+          const a = document.createElement('a');
+          a.href = b.dataset.authorUrl;
+          a.className = 'author-link fw-semibold';
+          a.textContent = b.dataset.author;
+          metaEl.appendChild(a);
+        } else {
+          metaEl.appendChild(document.createTextNode(b.dataset.author));
+        }
+      }
     });
   }
 
@@ -644,7 +657,8 @@
       items.forEach(li => {
         const t = li.dataset.text;
         const m = t.match(/^(\d+(?:[.,]\d+)?(?:\/\d+)?)(\s.*)$/);
-        li.querySelector('span').textContent = m ? fmt(parseQty(m[1]) * k) + m[2] : t;
+        const target = li.querySelector('.ingredient-text') || li.querySelector('span');
+        if (target) target.textContent = m ? fmt(parseQty(m[1]) * k) + m[2] : t;
       });
     };
     document.querySelectorAll('[data-porsi]').forEach(b => b.addEventListener('click', () => {
@@ -653,6 +667,70 @@
     }));
     porsi.addEventListener('change', render);
   }
+
+  /* ---------------- Ceklis bahan interaktif ---------------- */
+  const checklist = document.querySelector('.ingredient-checklist');
+  if (checklist) {
+    const boxes = [...checklist.querySelectorAll('.ingredient-checkbox')];
+    const total = boxes.length;
+    const progressEl = document.getElementById('bahanProgress');
+    const resetBtn = document.getElementById('btnResetBahan');
+    const syncChecklist = () => {
+      let done = 0;
+      boxes.forEach(cb => {
+        const li = cb.closest('li');
+        if (li) li.classList.toggle('is-checked', cb.checked);
+        if (cb.checked) done++;
+      });
+      if (progressEl) {
+        progressEl.textContent = done === total && total > 0
+          ? 'Semua bahan (' + total + ' item) sudah siap dimasak!'
+          : 'Centang bahan yang sudah disiapkan (' + done + ' dari ' + total + ' siap)';
+      }
+      if (resetBtn) resetBtn.classList.toggle('d-none', done === 0);
+    };
+    boxes.forEach(cb => cb.addEventListener('change', syncChecklist));
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        boxes.forEach(cb => { cb.checked = false; });
+        syncChecklist();
+      });
+    }
+    syncChecklist();
+  }
+
+  /* ---------------- Salin tautan resep ---------------- */
+  document.querySelectorAll('.js-copy-link').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const url = btn.dataset.url || location.href;
+      let ok = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(url); ok = true; } catch (_) {}
+      }
+      if (!ok) {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand('copy'); } catch (_) {}
+        ta.remove();
+      }
+      if (window.Swal) {
+        Swal.fire({
+          toast: true,
+          position: 'top-end',
+          icon: ok ? 'success' : 'info',
+          title: ok ? 'Tautan resep disalin ke papan klip.' : 'Salin tautan dari bilah alamat browser.',
+          showConfirmButton: false,
+          timer: 2200,
+          timerProgressBar: true,
+        });
+      }
+    });
+  });
 
   /* ---------------- Garis bawah navbar yang mengikuti hover & aktif ---------------- */
   const navList = document.querySelector('.np-navbar .navbar-nav');

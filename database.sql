@@ -189,7 +189,21 @@ INSERT INTO articles (user_id, judul, daerah, kategori, ringkasan, asal_usul, ba
  'Matah dalam bahasa Bali berarti mentah, karena semua bahan sambal ini tidak dimasak. Sambal matah biasa menemani ayam betutu, sate lilit, atau ikan bakar. Teman saya dari Gianyar mengajarkan bahwa kunci sambal matah adalah irisan yang tipis dan bahan yang benar-benar segar.',
  '10 siung bawang merah, iris tipis\n15 buah cabai rawit, iris\n3 batang serai, ambil bagian putih\n4 lembar daun jeruk, iris tipis\n1 buah jeruk limau\n1/2 sendok teh terasi bakar\n1 sendok teh garam\n4 sendok makan minyak kelapa',
  'Iris tipis bawang merah, cabai, serai, dan daun jeruk.\nCampurkan semua irisan dengan garam dan terasi bakar dalam mangkuk.\nPeras jeruk limau di atasnya lalu remas perlahan.\nPanaskan minyak kelapa hingga benar-benar panas.\nSiramkan minyak panas ke campuran sambal dan aduk rata.',
- 4, 15, 'mudah', 'Komang Ari (Gianyar)', 'publish', 65, '2026-11-05 18:00:00');
+ 4, 15, 'mudah', 'Komang Ari (Gianyar)', 'publish', 65, '2026-11-05 18:00:00'),
+
+(3, 'Karedok Sunda Bumbu Kencur', 'Jawa Barat', 'Lauk dan Sayur',
+ 'Sayuran segar mentah khas Sunda yang dibalut bumbu kacang aromatik dengan kencur dan daun kemangi.',
+ 'Karedok lahir dari kebiasaan masyarakat Sunda menyantap lalapan segar langsung dari kebun. Berbeda dari gado-gado yang sayurannya direbus, karedok memakai sayuran mentah seperti kacang panjang, kol, tauge, mentimun, dan kemangi agar teksturnya tetap renyah. Ciri khas utamanya adalah aroma kencur dan gula aren yang diulek langsung di atas cobek tanah liat.',
+ '150 gram kacang tanah goreng\n3 cm kencur segar\n2 siung bawang putih\n5 buah cabai rawit merah\n1 sendok teh terasi bakar\n40 gram gula merah, sisir halus\n1 sendok teh garam\n2 sendok makan air asam jawa\n100 ml air matang\n100 gram kacang panjang, iris tipis\n100 gram tauge segar\n100 gram kol, iris halus\n1 buah mentimun, potong dadu kecil\n1 ikat daun kemangi\n50 gram emping atau kerupuk (pelengkap)',
+ 'Ulek kacang tanah goreng, kencur, bawang putih, cabai rawit, terasi bakar, gula merah, dan garam hingga halus.\nTuangkan air asam jawa dan air matang sedikit demi sedikit sambil diaduk hingga bumbu mengental.\nMasukkan kacang panjang, tauge, kol, mentimun, dan daun kemangi ke dalam cobek.\nAduk perlahan hingga seluruh sayuran terbalut rata oleh bumbu kacang.\nSajikan segera di piring bersama emping melinjo dan bawang goreng.',
+ 4, 25, 'mudah', 'Teh Cicih (Bandung)', 'publish', 84, '2026-11-18 11:30:00'),
+
+(6, 'Papeda Ikan Kuah Kuning', 'Maluku dan Papua', 'Makanan Utama',
+ 'Bubur sagu kenyal bening yang disantap hangat bersama ikan tongkol berkuah kuning segar berbumbu kunyit dan kemangi.',
+ 'Papeda adalah makanan pokok masyarakat pesisir Maluku dan Papua yang diolah dari pati sagu hutan. Karena rasanya tawar dengan tekstur lembut dan kenyal, papeda selalu dipadukan dengan ikan kuah kuning yang kaya rempah dan sedikit asam dari jeruk nipis. Di meja makan keluarga, papeda diambil dengan cara digulung memakai sepasang sumpit kayu lalu langsung diseruput bersama kuah hangat.',
+ '200 gram tepung sagu murni\n800 ml air panas mendidih\n200 ml air suhu ruang (untuk melarutkan sagu)\n500 gram ikan tongkol atau kakap, potong sedang\n1 buah jeruk nipis\n6 siung bawang merah\n4 siung bawang putih\n4 cm kunyit bakar\n3 cm jahe\n4 butir kemiri sangrai\n2 batang serai, memarkan\n4 lembar daun jeruk\n1 ikat daun kemangi\n10 buah cabai rawit utuh\n1 liter air\n2 sendok teh garam',
+ 'Lumuri potongan ikan dengan air jeruk nipis dan sedikit garam, diamkan 15 menit lalu bilas.\nHaluskan bawang merah, bawang putih, kunyit bakar, jahe, dan kemiri, kemudian tumis bersama serai dan daun jeruk hingga harum.\nTuangkan 1 liter air dan didihkan, lalu masukkan ikan serta cabai rawit utuh.\nMasak dengan api sedang hingga ikan matang, bumbui garam, lalu masukkan daun kemangi sesaat sebelum diangkat.\nUntuk papeda, larutkan tepung sagu dengan air suhu ruang hingga tidak bergerindil.\nTuang air mendidih perlahan sambil terus diaduk cepat hingga sagu berubah bening dan kental, lalu sajikan bersama ikan kuah kuning.',
+ 5, 50, 'sedang', 'Mama Yosepha (Jayapura)', 'publish', 92, '2026-12-08 13:15:00');
 
 -- 10 foto galeri (file_foto NULL = memakai gambar ilustrasi bawaan; ganti lewat menu Edit)
 INSERT INTO gallery (user_id, nama_makanan, daerah, kategori, file_foto, deskripsi, created_at) VALUES
@@ -202,7 +216,8 @@ INSERT INTO gallery (user_id, nama_makanan, daerah, kategori, file_foto, deskrip
 (3, 'Getuk Pisang', 'Jawa Tengah', 'Jajanan dan Kue', NULL, 'Getuk pisang yang masih hangat dibungkus daun pisang.', '2026-08-21 06:30:00'),
 (4, 'Es Dawet Ayu', 'Jawa Tengah', 'Minuman Tradisional', NULL, 'Segelas dawet ayu dengan santan dan gula merah, pelepas dahaga di siang hari.', '2026-10-01 13:00:00'),
 (6, 'Papeda Kuah Kuning', 'Maluku dan Papua', 'Makanan Utama', NULL, 'Bubur sagu yang lengket disantap bersama ikan tongkol berkuah kuning.', '2026-12-05 12:00:00'),
-(5, 'Sambal Matah', 'Bali', 'Sambal dan Bumbu', NULL, 'Sambal matah segar pendamping ayam bakar khas Bali.', '2026-11-06 19:00:00');
+(5, 'Sambal Matah', 'Bali', 'Sambal dan Bumbu', NULL, 'Sambal matah segar pendamping ayam bakar khas Bali.', '2026-11-06 19:00:00'),
+(3, 'Karedok Sunda', 'Jawa Barat', 'Lauk dan Sayur', NULL, 'Karedok sayuran mentah segar dengan siraman bumbu kacang kencur dan taburan emping.', '2026-11-19 12:00:00');
 
 -- Foto artikel dan galeri (file ada di uploads/artikel dan uploads/galeri)
 UPDATE articles SET gambar = 'rawon.jpg' WHERE id = 1;
@@ -215,6 +230,8 @@ UPDATE articles SET gambar = 'getuk-pisang.jpg' WHERE id = 7;
 UPDATE articles SET gambar = 'es-dawet-ayu.jpg' WHERE id = 8;
 UPDATE articles SET gambar = 'coto-makassar.jpg' WHERE id = 9;
 UPDATE articles SET gambar = 'sambal-matah.jpg' WHERE id = 10;
+UPDATE articles SET gambar = 'karedok-sunda.jpg' WHERE id = 11;
+UPDATE articles SET gambar = 'papeda-kuah-kuning.jpg' WHERE id = 12;
 UPDATE gallery SET file_foto = 'rawon-setan.jpg' WHERE id = 1;
 UPDATE gallery SET file_foto = 'gudeg-kendil.jpg' WHERE id = 2;
 UPDATE gallery SET file_foto = 'rendang-lebaran.jpg' WHERE id = 3;
@@ -225,6 +242,7 @@ UPDATE gallery SET file_foto = 'getuk-pisang.jpg' WHERE id = 7;
 UPDATE gallery SET file_foto = 'es-dawet-ayu.jpg' WHERE id = 8;
 UPDATE gallery SET file_foto = 'papeda-kuah-kuning.jpg' WHERE id = 9;
 UPDATE gallery SET file_foto = 'sambal-matah.jpg' WHERE id = 10;
+UPDATE gallery SET file_foto = 'karedok-sunda.jpg' WHERE id = 11;
 
 -- Komentar & rating, favorit, like contoh
 INSERT INTO comments (article_id, user_id, isi, rating, created_at) VALUES

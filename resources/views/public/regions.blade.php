@@ -10,7 +10,7 @@
       ->filter(fn ($r) => $r['coord'] !== null)
       ->sortByDesc('resep')
       ->first() ?? ($regionData[0] ?? null);
-  $writeUrl = auth()->check() ? route('user.article.create') : route('register');
+  $writeUrl = auth()->check() ? route('user.articles.create') : route('register');
   $provinces = $svgMap['provinces'] ?? [];
   $svgPins   = $svgMap['pins'] ?? [];
   $equatorY  = $svgMap['equatorY'] ?? 154.7;

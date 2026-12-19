@@ -19,7 +19,22 @@ class NusantaraPlateTest extends TestCase
             ->assertSee('id="petaIndonesiaSvg"', false)
             ->assertSee('id="btnResetPeta"', false)
             ->assertSee('0° Khatulistiwa')
-            ->assertSee('Jawa Timur');
+            ->assertSee('Karedok Sunda Bumbu Kencur')
+            ->assertSee('Papeda Ikan Kuah Kuning');
+
+        $this->get('/resep/1')
+            ->assertStatus(200)
+            ->assertSee('ingredient-checklist', false)
+            ->assertSee('js-copy-link', false)
+            ->assertSee('/kontributor/', false);
+
+        $this->get('/kontributor/elise_zakaria')
+            ->assertStatus(200)
+            ->assertSee('Elise Zakaria')
+            ->assertSee('Resep karya Elise Zakaria');
+
+        $this->get('/kontributor/tidak_ada_user_xyz')
+            ->assertStatus(404);
     }
 
     public function test_api_captcha_and_placeholder_work(): void
@@ -51,7 +66,7 @@ class NusantaraPlateTest extends TestCase
     {
         $user = User::where('email', 'zakaria_elise@example.com')->firstOrFail();
 
-        foreach (['/user', '/user/resep', '/user/resep/buat', '/user/galeri', '/user/galeri/buat', '/user/favorit', '/user/profil', '/user/password'] as $uri) {
+        foreach (['/peta-rasa', '/user', '/user/resep', '/user/resep/buat', '/user/galeri', '/user/galeri/buat', '/user/favorit', '/user/profil', '/user/password'] as $uri) {
             $this->actingAs($user)->get($uri)->assertStatus(200);
         }
 

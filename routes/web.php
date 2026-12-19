@@ -14,6 +14,7 @@ Route::get('/resep/{id}', [PublicController::class, 'articleDetail'])->whereNumb
 Route::post('/resep/{id}', [PublicController::class, 'articleAction'])->whereNumber('id')->name('articles.action');
 Route::get('/peta-rasa', [PublicController::class, 'regions'])->name('regions');
 Route::get('/galeri', [PublicController::class, 'gallery'])->name('gallery');
+Route::get('/kontributor/{username}', [PublicController::class, 'contributor'])->name('contributors.show');
 Route::get('/tentang', [PublicController::class, 'about'])->name('about');
 Route::get('/kontak', [PublicController::class, 'contact'])->name('contact');
 Route::post('/kontak', [PublicController::class, 'sendContact'])->name('contact.send');

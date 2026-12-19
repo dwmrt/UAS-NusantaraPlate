@@ -125,7 +125,7 @@ class PublicController extends Controller
     public function articleDetail(Request $request, int $id)
     {
         $a = DB::selectOne(
-            'SELECT a.*, u.nama AS penulis, u.foto AS penulis_foto
+            'SELECT a.*, u.nama AS penulis, u.username AS penulis_username, u.foto AS penulis_foto
              FROM articles a JOIN users u ON u.id = a.user_id WHERE a.id = ?',
             [$id]
         );
@@ -148,7 +148,7 @@ class PublicController extends Controller
         }
 
         $comments = DB::select(
-            'SELECT c.*, u.nama, u.foto FROM comments c JOIN users u ON u.id = c.user_id
+            'SELECT c.*, u.nama, u.username, u.foto FROM comments c JOIN users u ON u.id = c.user_id
              WHERE c.article_id = ? ORDER BY c.created_at DESC',
             [$id]
         );
@@ -348,7 +348,7 @@ class PublicController extends Controller
         $offset = ($page - 1) * 9;
 
         $rows = DB::select(
-            "SELECT g.*, u.nama AS pengunggah FROM gallery g JOIN users u ON u.id = g.user_id
+            "SELECT g.*, u.nama AS pengunggah, u.username AS pengunggah_username FROM gallery g JOIN users u ON u.id = g.user_id
              WHERE $whereSql ORDER BY g.created_at DESC, g.id DESC LIMIT 9 OFFSET $offset",
             $params
         );
@@ -364,6 +364,55 @@ class PublicController extends Controller
             'page'      => $page,
             'pages'     => $pages,
             'query'     => $request->query(),
+        ]);
+    }
+
+    public function contributor(string $username)
+    {
+        $person = DB::selectOne(
+            "SELECT id, nama, username, alamat, foto, role, created_at
+             FROM users WHERE username = ? AND status = 'aktif'",
+            [$username]
+        );
+
+        if (!$person) {
+            return response()->view('public.contributor_not_found', [
+                'pageTitle' => 'Kontributor tidak ditemukan',
+                'activeNav' => 'artikel',
+            ], 404);
+        }
+
+        $cardSelect = Nusantara::ARTICLE_CARD_SELECT;
+        $articles = DB::select(
+            "SELECT $cardSelect FROM articles a JOIN users u ON u.id = a.user_id
+             WHERE a.user_id = ? AND a.status = 'publish'
+             ORDER BY a.created_at DESC, a.id DESC",
+            [$person->id]
+        );
+
+        $galleries = DB::select(
+            'SELECT g.*, u.nama AS pengunggah, u.username AS pengunggah_username
+             FROM gallery g JOIN users u ON u.id = g.user_id
+             WHERE g.user_id = ?
+             ORDER BY g.created_at DESC, g.id DESC',
+            [$person->id]
+        );
+
+        $totalViews = array_sum(array_map(fn ($r) => (int) $r->views, $articles));
+        $regions = array_values(array_unique(array_merge(
+            array_map(fn ($r) => $r->daerah, $articles),
+            array_map(fn ($g) => $g->daerah, $galleries)
+        )));
+
+        return view('public.contributor', [
+            'pageTitle'  => $person->nama . ' (@' . $person->username . ')',
+            'pageDesc'   => 'Koleksi resep dan foto kuliner Nusantara dari ' . $person->nama . '.',
+            'activeNav'  => 'artikel',
+            'person'     => $person,
+            'articles'   => $articles,
+            'galleries'  => $galleries,
+            'totalViews' => $totalViews,
+            'regions'    => $regions,
         ]);
     }
 
