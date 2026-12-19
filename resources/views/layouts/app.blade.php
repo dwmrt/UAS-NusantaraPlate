@@ -34,7 +34,7 @@
   @if (!empty($useDataTables))
   <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
   @endif
-  <link href="{{ asset('assets/css/style.css') }}?v=34" rel="stylesheet">
+  <link href="{{ asset('assets/css/style.css') }}?v=38" rel="stylesheet">
   <script>window.NP_BASE = @json(rtrim(url('/'), '/'));</script>
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {

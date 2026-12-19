@@ -22,6 +22,18 @@ return [
         'Lainnya',
     ],
 
+    'daerah_coords' => [
+        'Sumatera Barat'   => ['lat' => -0.9471, 'lng' => 100.4172, 'zoom' => 7, 'wilayah' => 'Sumatera'],
+        'Sumatera Selatan' => ['lat' => -2.9761, 'lng' => 104.7754, 'zoom' => 7, 'wilayah' => 'Sumatera'],
+        'Jawa Barat'       => ['lat' => -6.9175, 'lng' => 107.6191, 'zoom' => 8, 'wilayah' => 'Jawa'],
+        'Jawa Tengah'      => ['lat' => -7.1510, 'lng' => 110.1403, 'zoom' => 8, 'wilayah' => 'Jawa'],
+        'DI Yogyakarta'    => ['lat' => -7.8754, 'lng' => 110.4262, 'zoom' => 9, 'wilayah' => 'Jawa'],
+        'Jawa Timur'       => ['lat' => -7.5361, 'lng' => 112.2384, 'zoom' => 8, 'wilayah' => 'Jawa'],
+        'Bali'             => ['lat' => -8.4095, 'lng' => 115.1889, 'zoom' => 9, 'wilayah' => 'Bali & Nusa Tenggara'],
+        'Sulawesi Selatan' => ['lat' => -5.1477, 'lng' => 119.4327, 'zoom' => 7, 'wilayah' => 'Sulawesi'],
+        'Maluku dan Papua' => ['lat' => -3.3500, 'lng' => 132.7000, 'zoom' => 6, 'wilayah' => 'Indonesia Timur'],
+    ],
+
     'kesulitan' => [
         'mudah'  => 'Mudah',
         'sedang' => 'Sedang',

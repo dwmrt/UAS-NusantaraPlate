@@ -247,12 +247,23 @@ class PublicController extends Controller
     public function regions()
     {
         $artRows = DB::select(
-            "SELECT daerah, COUNT(*) n, GROUP_CONCAT(judul ORDER BY views DESC SEPARATOR '||') judul
-             FROM articles WHERE status = 'publish' GROUP BY daerah"
+            "SELECT id, daerah, judul, views
+             FROM articles WHERE status = 'publish'
+             ORDER BY views DESC, id DESC"
         );
         $art = [];
         foreach ($artRows as $r) {
-            $art[$r->daerah] = ['n' => (int) $r->n, 'judul' => $r->judul];
+            if (!isset($art[$r->daerah])) {
+                $art[$r->daerah] = ['n' => 0, 'items' => []];
+            }
+            $art[$r->daerah]['n']++;
+            if (count($art[$r->daerah]['items']) < 3) {
+                $art[$r->daerah]['items'][] = [
+                    'id'    => (int) $r->id,
+                    'judul' => $r->judul,
+                    'url'   => route('articles.show', ['id' => (int) $r->id]),
+                ];
+            }
         }
 
         $galRows = DB::select('SELECT daerah, COUNT(*) n FROM gallery GROUP BY daerah');
@@ -262,13 +273,46 @@ class PublicController extends Controller
         }
 
         $max = max([1, ...array_map(fn ($r) => $r['n'], $art)]);
+        $coords = config('nusantara.daerah_coords', []);
+        $daerahList = config('nusantara.daerah', []);
+
+        $regionData = [];
+        $totalResep = 0;
+        $totalFoto = 0;
+        $daerahAktif = 0;
+
+        foreach ($daerahList as $d) {
+            $n = (int) ($art[$d]['n'] ?? 0);
+            $g = (int) ($gal[$d] ?? 0);
+            $totalResep += $n;
+            $totalFoto += $g;
+            if ($n > 0 || $g > 0) {
+                $daerahAktif++;
+            }
+
+            $regionData[] = [
+                'nama'       => $d,
+                'slug'       => \Illuminate\Support\Str::slug($d),
+                'resep'      => $n,
+                'foto'       => $g,
+                'persen'     => (int) round(($n / $max) * 100),
+                'contoh'     => $art[$d]['items'] ?? [],
+                'coord'      => $coords[$d] ?? null,
+                'wilayah'    => $coords[$d]['wilayah'] ?? 'Nusantara',
+                'url_resep'  => route('articles.index', ['daerah' => $d]),
+                'url_galeri' => route('gallery', ['daerah' => $d]),
+            ];
+        }
 
         return view('public.regions', [
-            'pageTitle' => 'Peta Rasa Daerah',
-            'activeNav' => 'daerah',
-            'art'       => $art,
-            'gal'       => $gal,
-            'max'       => $max,
+            'pageTitle'   => 'Peta Rasa Daerah',
+            'activeNav'   => 'daerah',
+            'svgMap'      => config('nusantara_map_svg', []),
+            'regionData'  => $regionData,
+            'totalResep'  => $totalResep,
+            'totalFoto'   => $totalFoto,
+            'daerahAktif' => $daerahAktif,
+            'totalDaerah' => count($daerahList),
         ]);
     }
 

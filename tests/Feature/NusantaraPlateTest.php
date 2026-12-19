@@ -13,6 +13,13 @@ class NusantaraPlateTest extends TestCase
             $res = $this->get($uri);
             $res->assertStatus(200);
         }
+
+        $this->get('/peta-rasa')
+            ->assertStatus(200)
+            ->assertSee('id="petaIndonesiaSvg"', false)
+            ->assertSee('id="btnResetPeta"', false)
+            ->assertSee('0° Khatulistiwa')
+            ->assertSee('Jawa Timur');
     }
 
     public function test_api_captcha_and_placeholder_work(): void

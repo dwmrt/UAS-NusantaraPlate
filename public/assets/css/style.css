@@ -2507,12 +2507,430 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
 }
 
 /* Peta rasa */
+.map-stage {
+  background: var(--putih);
+  border: 1px solid var(--krem);
+  border-radius: var(--radius);
+  overflow: hidden;
+  scroll-margin-top: 88px;
+}
+
+.map-toolbar {
+  padding: .85rem 1.25rem;
+  background: var(--mori);
+  border-bottom: 1px solid var(--krem);
+}
+
+.map-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .9rem;
+  color: var(--nila);
+}
+
+.map-stat-pill i {
+  color: var(--sogan-text);
+}
+
+.map-legend {
+  position: absolute;
+  left: .75rem;
+  bottom: .75rem;
+  z-index: 410;
+  display: inline-flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .4rem .75rem;
+  background: rgba(255, 255, 255, .94);
+  border: 1px solid var(--krem);
+  border-radius: 8px;
+  font-size: .78rem;
+  color: var(--nila);
+  box-shadow: 0 2px 8px rgba(46, 31, 26, .08);
+}
+
+.map-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+}
+
+.map-legend-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.map-legend-dot.is-filled {
+  background: var(--sogan);
+  border: 1.5px solid #fff;
+  box-shadow: 0 0 0 1px var(--sogan);
+}
+
+.map-legend-dot.is-empty {
+  background: var(--mori);
+  border: 1.5px dashed #8C857B;
+}
+
+.map-legend-dot.is-other {
+  background: #E4D9CB;
+  border: 1.5px solid #CBBBA9;
+}
+
+/* Peta Vektor SVG Indonesia */
+.svg-map-col {
+  background: #F4ECE2;
+}
+
+.svg-map-canvas {
+  position: relative;
+  width: 100%;
+  min-height: 430px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+.np-indo-svg {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  display: block;
+  touch-action: pan-y;
+}
+
+.np-indo-svg.is-dragging {
+  cursor: grabbing;
+}
+
+.svg-equator {
+  stroke: #C4B3A0;
+  stroke-width: 1;
+  stroke-dasharray: 5, 5;
+  opacity: .7;
+}
+
+.svg-meridian {
+  stroke: #D8C9B8;
+  stroke-width: .75;
+  opacity: .45;
+}
+
+.svg-geo-label {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  fill: #8A7A6E;
+  letter-spacing: .04em;
+}
+
+.svg-sea-label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 11px;
+  fill: #9A8A7D;
+  opacity: .75;
+  letter-spacing: .06em;
+}
+
+.svg-compass-label {
+  font-family: var(--font-serif);
+  font-size: 10px;
+  font-weight: 700;
+  fill: #8C3D21;
+}
+
+.svg-prov {
+  stroke: #FBF7F2;
+  stroke-width: 1;
+  stroke-linejoin: round;
+  cursor: pointer;
+  transition: fill .18s ease, stroke .18s ease, opacity .18s ease;
+}
+
+.svg-prov.is-other {
+  fill: #E4D9CB;
+}
+
+.svg-prov.is-other:hover {
+  fill: #D5C5B2;
+}
+
+.svg-prov.is-empty {
+  fill: #DFC8B0;
+}
+
+.svg-prov.is-empty:hover {
+  fill: #CE9C7B;
+}
+
+.svg-prov.is-filled {
+  fill: #C96D4B;
+}
+
+.svg-prov.is-filled:hover {
+  fill: var(--sogan);
+}
+
+.svg-prov.is-high {
+  fill: var(--sogan);
+}
+
+.svg-prov.is-high:hover {
+  fill: var(--sogan-dark);
+}
+
+.svg-prov.is-selected {
+  fill: var(--nila);
+  stroke: var(--sogan-light);
+  stroke-width: 1.4;
+}
+
+.svg-prov:focus-visible {
+  outline: none;
+  stroke: var(--nila);
+  stroke-width: 2;
+}
+
+.svg-pin {
+  cursor: pointer;
+}
+
+.svg-pin-ring {
+  fill: transparent;
+  transition: fill .2s ease, r .2s ease;
+}
+
+.svg-pin-dot {
+  transition: fill .18s ease, stroke .18s ease;
+}
+
+.svg-pin.is-filled .svg-pin-dot {
+  fill: var(--sogan);
+  stroke: #FFFFFF;
+  stroke-width: 2;
+}
+
+.svg-pin.is-filled:hover .svg-pin-dot {
+  fill: var(--sogan-dark);
+}
+
+.svg-pin.is-filled:hover .svg-pin-ring {
+  fill: rgba(166, 75, 42, .22);
+}
+
+.svg-pin.is-empty .svg-pin-dot {
+  fill: var(--mori);
+  stroke: #8C857B;
+  stroke-width: 1.8;
+  stroke-dasharray: 3, 2;
+}
+
+.svg-pin.is-empty:hover .svg-pin-dot {
+  stroke: var(--sogan);
+}
+
+.svg-pin.is-selected .svg-pin-dot {
+  fill: var(--nila);
+  stroke: var(--sogan-light);
+  stroke-width: 2.2;
+  stroke-dasharray: none;
+}
+
+.svg-pin.is-selected .svg-pin-ring {
+  fill: rgba(46, 31, 26, .2);
+}
+
+.svg-pin-text {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.svg-pin.is-filled .svg-pin-text {
+  fill: #FFFFFF;
+}
+
+.svg-pin.is-empty .svg-pin-text {
+  fill: var(--abu-nila);
+}
+
+.svg-pin.is-selected .svg-pin-text {
+  fill: var(--sogan-light);
+}
+
+.svg-pin:focus-visible .svg-pin-ring {
+  fill: rgba(46, 31, 26, .3);
+  stroke: var(--nila);
+  stroke-width: 1.5;
+}
+
+.svg-zoom-controls {
+  position: absolute;
+  top: .75rem;
+  left: .75rem;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--krem);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(46, 31, 26, .08);
+}
+
+.svg-zoom-btn {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: var(--putih);
+  color: var(--nila);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .82rem;
+  cursor: pointer;
+}
+
+.svg-zoom-btn + .svg-zoom-btn {
+  border-top: 1px solid var(--krem);
+}
+
+.svg-zoom-btn:hover {
+  background: var(--mori);
+  color: var(--sogan-text);
+}
+
+.svg-map-tooltip {
+  position: absolute;
+  z-index: 30;
+  pointer-events: none;
+  background: var(--nila);
+  color: #FFFFFF;
+  padding: .42rem .68rem;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(46, 31, 26, .24);
+  font-size: .78rem;
+  line-height: 1.3;
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+  max-width: 220px;
+}
+
+.svg-map-tooltip strong {
+  font-family: var(--font-serif);
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--sogan-light);
+}
+
+.svg-map-tooltip span {
+  color: #FBF7F2;
+}
+
+.map-detail-col {
+  border-left: 1px solid var(--krem);
+  background: var(--putih);
+}
+
+.map-detail-inner {
+  padding: 1.4rem 1.35rem;
+}
+
+.map-detail-eyebrow {
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--sogan-text);
+  margin-bottom: .25rem;
+}
+
+.map-detail-recipes {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+}
+
+.map-recipe-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .55rem .75rem;
+  border-radius: 8px;
+  border: 1px solid var(--krem);
+  background: var(--mori);
+  color: var(--nila);
+  text-decoration: none;
+  font-size: .88rem;
+  font-weight: 500;
+  transition: border-color .15s ease, color .15s ease, background-color .15s ease;
+}
+
+.map-recipe-link i {
+  font-size: .72rem;
+  color: var(--abu-nila);
+  flex-shrink: 0;
+}
+
+.map-recipe-link:hover {
+  border-color: var(--sogan);
+  background: var(--putih);
+  color: var(--sogan-text);
+}
+
+.map-recipe-link:hover i {
+  color: var(--sogan-text);
+}
+
+.map-empty-box {
+  padding: .9rem 1rem;
+  border-radius: 10px;
+  background: var(--mori);
+  border: 1px dashed var(--krem);
+}
+
 .region-card {
   background: var(--putih);
   border: 1px solid var(--krem);
   border-radius: var(--radius);
   padding: 1.25rem;
   height: 100%;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.region-card.is-selected {
+  border-color: var(--sogan);
+  box-shadow: 0 0 0 2px rgba(166, 75, 42, .16);
+}
+
+.region-recipe-list a {
+  color: var(--nila);
+  text-decoration: none;
+}
+
+.region-recipe-list a:hover {
+  color: var(--sogan-text);
+  text-decoration: underline;
+}
+
+.btn-map-focus {
+  background: var(--mori);
+  border: 1px solid var(--krem);
+  color: var(--nila);
+  font-weight: 500;
+}
+
+.btn-map-focus:hover {
+  background: var(--nila);
+  border-color: var(--nila);
+  color: #FFFFFF;
 }
 
 .region-bar {
@@ -2527,6 +2945,50 @@ form.js-validate .input-group .btn-toggle-pass:focus-visible {
   display: block;
   height: 100%;
   background: var(--sogan);
+}
+
+@media (max-width: 991.98px) {
+  .map-detail-col {
+    border-left: 0;
+    border-top: 1px solid var(--krem);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .map-toolbar {
+    padding: .75rem 1rem;
+  }
+
+  .svg-map-canvas,
+  .np-indo-svg {
+    min-height: 270px;
+  }
+
+  .svg-zoom-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .map-detail-inner {
+    padding: 1.15rem 1rem;
+  }
+
+  .map-legend {
+    left: .55rem;
+    bottom: .55rem;
+    gap: .6rem;
+    font-size: .74rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-prov,
+  .svg-pin-ring,
+  .svg-pin-dot,
+  .region-card,
+  .map-recipe-link {
+    transition: none;
+  }
 }
 
 /* ---------- Responsif 3 mode: Tablet (768–991px) & HP (< 768px) ---------- */
