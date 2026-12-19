@@ -1,8 +1,6 @@
 # Nusantara Plate
 
-Portal dokumentasi resep dan cerita kuliner tradisional Nusantara (proyek UAS Pemrograman Web). Dibangun menggunakan **Laravel 12** (PHP 8.2+), **MySQL**, dan **Bootstrap 5** dengan tampilan bertema *Gerabah & Kopi Tubruk*.
-
-> Versi PHP Native sebelumnya tetap tersimpan rapi pada branch `php-native`.
+Portal dokumentasi resep dan cerita kuliner tradisional Nusantara (proyek UAS Pemrograman Web 2). Dibangun menggunakan **Laravel 12** (PHP 8.2+), **MySQL**, dan **Bootstrap 5**.
 
 ## Fitur Utama
 
