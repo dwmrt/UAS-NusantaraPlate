@@ -34,7 +34,7 @@
   @if (!empty($useDataTables))
   <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
   @endif
-  <link href="{{ asset('assets/css/style.css') }}?v=39" rel="stylesheet">
+  <link href="{{ asset('assets/css/style.css') }}?v=40" rel="stylesheet">
   <script>window.NP_BASE = @json(rtrim(url('/'), '/'));</script>
   <script>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -190,7 +190,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
-<script src="{{ asset('assets/js/app.js') }}?v=10"></script>
+<script src="{{ asset('assets/js/app.js') }}?v=11"></script>
 <script src="{{ asset('assets/js/motion.js') }}?v=2"></script>
 @stack('scripts')
 </body>

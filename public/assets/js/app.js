@@ -819,4 +819,148 @@
   });
 
   document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => window.print()));
+
+  /* ---------------- Skeleton foto asli saat gambar dimuat ---------------- */
+  document.querySelectorAll('.recipe-media img, .gallery-media img').forEach(img => {
+    const box = img.closest('.recipe-media, .gallery-media');
+    if (!box) return;
+    if (img.complete && img.naturalWidth > 0) return;
+    box.classList.add('is-img-loading');
+    const done = () => box.classList.remove('is-img-loading');
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', done, { once: true });
+  });
+
+  document.querySelectorAll('.article-hero-img').forEach(img => {
+    if (img.complete && img.naturalWidth > 0) return;
+    img.classList.add('is-img-loading');
+    const done = () => img.classList.remove('is-img-loading');
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', done, { once: true });
+  });
+
+  /* ---------------- Bilah progres navigasi & skeleton grid ---------------- */
+  const topBar = document.createElement('div');
+  topBar.className = 'np-top-progress';
+  topBar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(topBar);
+
+  const startTopBar = () => topBar.classList.add('is-active');
+  const stopTopBar = () => topBar.classList.remove('is-active');
+
+  const skelGrid = document.querySelector('[data-skeleton-grid]');
+  let savedGridHtml = skelGrid ? skelGrid.innerHTML : null;
+
+  const buildSkeletonCards = type => {
+    if (type === 'gallery') {
+      let cols = '';
+      for (let i = 0; i < 6; i++) {
+        cols += '<div class="col-6 col-lg-4">'
+          + '<div class="skel-gallery-card">'
+          + '<span class="np-skel skel-gallery-media"></span>'
+          + '<div class="skel-gallery-body">'
+          + '<span class="np-skel np-skel-title" style="width:68%"></span>'
+          + '<span class="np-skel np-skel-line" style="width:48%"></span>'
+          + '</div></div></div>';
+      }
+      return '<div class="row g-3 g-lg-4 mb-4" role="status" aria-label="Memuat galeri">' + cols + '</div>';
+    }
+    let cols = '';
+    for (let i = 0; i < 6; i++) {
+      cols += '<div class="col-12 col-md-6 col-lg-4">'
+        + '<div class="skel-recipe-card">'
+        + '<span class="np-skel skel-recipe-media"></span>'
+        + '<div class="skel-body">'
+        + '<div class="d-flex gap-2">'
+        + '<span class="np-skel np-skel-pill" style="width:88px"></span>'
+        + '<span class="np-skel np-skel-pill" style="width:76px"></span>'
+        + '</div>'
+        + '<span class="np-skel np-skel-title" style="width:84%"></span>'
+        + '<span class="np-skel np-skel-line" style="width:96%"></span>'
+        + '<span class="np-skel np-skel-line" style="width:64%"></span>'
+        + '<div class="d-flex justify-content-between pt-2 mt-auto">'
+        + '<span class="np-skel np-skel-line" style="width:36%"></span>'
+        + '<span class="np-skel np-skel-line" style="width:22%"></span>'
+        + '</div></div></div></div>';
+    }
+    return '<div class="row g-4 mb-4" role="status" aria-label="Memuat daftar resep">' + cols + '</div>';
+  };
+
+  const showGridSkeleton = () => {
+    if (!skelGrid || skelGrid.dataset.showingSkel === '1') return;
+    skelGrid.dataset.showingSkel = '1';
+    skelGrid.setAttribute('aria-busy', 'true');
+    skelGrid.innerHTML = buildSkeletonCards(skelGrid.dataset.skeletonGrid);
+  };
+
+  const filterForm = document.querySelector('form.filter-bar');
+  if (filterForm && skelGrid) {
+    filterForm.addEventListener('submit', () => {
+      startTopBar();
+      showGridSkeleton();
+    });
+    filterForm.querySelectorAll('a[href]').forEach(a => {
+      a.addEventListener('click', e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        startTopBar();
+        showGridSkeleton();
+      });
+    });
+  }
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (a.target === '_blank' || a.hasAttribute('download') || a.classList.contains('js-logout')) return;
+    const rawHref = a.getAttribute('href') || '';
+    if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) return;
+    try {
+      const u = new URL(a.href, location.href);
+      if (u.origin !== location.origin) return;
+      if (u.pathname === location.pathname && u.search === location.search && u.hash) return;
+    } catch (_) {
+      return;
+    }
+    startTopBar();
+    if (skelGrid && a.closest('.np-pagination')) {
+      showGridSkeleton();
+    }
+  });
+
+  /* ---------------- Status tombol loading saat form dikirim ---------------- */
+  const loadingButtons = [];
+  document.addEventListener('submit', e => {
+    if (e.defaultPrevented) return;
+    const form = e.target;
+    if (!form || form.tagName !== 'FORM') return;
+    if (form.classList.contains('js-confirm') && !form.dataset.confirmed) return;
+    const btn = e.submitter || form.querySelector('button[type="submit"], button:not([type])');
+    if (btn && !btn.classList.contains('is-loading') && !btn.classList.contains('btn-link')) {
+      btn.dataset.origHtml = btn.innerHTML;
+      btn.classList.add('is-loading');
+      btn.setAttribute('aria-busy', 'true');
+      const label = btn.textContent.trim();
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>' + (label || 'Memproses...');
+      loadingButtons.push(btn);
+    }
+    startTopBar();
+  });
+
+  window.addEventListener('pageshow', () => {
+    stopTopBar();
+    if (skelGrid && skelGrid.dataset.showingSkel === '1' && savedGridHtml !== null) {
+      skelGrid.innerHTML = savedGridHtml;
+      skelGrid.removeAttribute('aria-busy');
+      delete skelGrid.dataset.showingSkel;
+    }
+    while (loadingButtons.length) {
+      const btn = loadingButtons.pop();
+      if (btn.dataset.origHtml !== undefined) {
+        btn.innerHTML = btn.dataset.origHtml;
+        delete btn.dataset.origHtml;
+      }
+      btn.classList.remove('is-loading');
+      btn.removeAttribute('aria-busy');
+    }
+  });
 })();

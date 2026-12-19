@@ -33,23 +33,25 @@
 
   <p class="text-muted-np mb-3" aria-live="polite">{{ $total }} foto ditemukan.</p>
 
-  @if ($rows)
-    <div class="row g-3 g-lg-4 mb-4">
-      @foreach ($rows as $g)
-        <div class="col-6 col-lg-4">
-          @include('partials.gallery_item', ['g' => $g])
-        </div>
-      @endforeach
-    </div>
-    {!! Nusantara::paginationLinks($page, $pages, $query) !!}
-  @else
-    <div class="empty-state np-card">
-      <i class="fa-solid fa-images" aria-hidden="true"></i>
-      <p class="h5 text-body">Belum ada foto untuk filter ini.</p>
-      <p class="mb-3">Coba pilih daerah atau jenis makanan lain.</p>
-      <a class="btn btn-outline-np" href="{{ route('gallery') }}">Tampilkan semua foto</a>
-    </div>
-  @endif
+  <div data-skeleton-grid="gallery">
+    @if ($rows)
+      <div class="row g-3 g-lg-4 mb-4">
+        @foreach ($rows as $g)
+          <div class="col-6 col-lg-4">
+            @include('partials.gallery_item', ['g' => $g])
+          </div>
+        @endforeach
+      </div>
+      {!! Nusantara::paginationLinks($page, $pages, $query) !!}
+    @else
+      <div class="empty-state np-card">
+        <i class="fa-solid fa-images" aria-hidden="true"></i>
+        <p class="h5 text-body">Belum ada foto untuk filter ini.</p>
+        <p class="mb-3">Coba pilih daerah atau jenis makanan lain.</p>
+        <a class="btn btn-outline-np" href="{{ route('gallery') }}">Tampilkan semua foto</a>
+      </div>
+    @endif
+  </div>
 </div>
 @include('partials.lightbox_modal')
 @endsection

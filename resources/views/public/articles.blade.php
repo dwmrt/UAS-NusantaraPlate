@@ -40,22 +40,24 @@
 
   <p class="text-muted-np mb-3" aria-live="polite">{{ $total }} resep ditemukan{{ $q !== '' ? ' untuk "' . $q . '"' : '' }}.</p>
 
-  @if ($rows)
-    <div class="row g-4 mb-4">
-      @foreach ($rows as $a)
-        <div class="col-12 col-md-6 col-lg-4">
-          @include('partials.recipe_card', ['a' => $a, 'headingTag' => 'h2'])
-        </div>
-      @endforeach
-    </div>
-    {!! Nusantara::paginationLinks($page, $pages, $query) !!}
-  @else
-    <div class="empty-state np-card">
-      <i class="fa-solid fa-bowl-food" aria-hidden="true"></i>
-      <p class="h5 text-body">Tidak ada resep yang cocok.</p>
-      <p class="mb-3">Coba kata kunci lain atau hapus filter daerah dan jenis.</p>
-      <a class="btn btn-outline-np" href="{{ route('articles.index') }}">Tampilkan semua resep</a>
-    </div>
-  @endif
+  <div data-skeleton-grid="recipe">
+    @if ($rows)
+      <div class="row g-4 mb-4">
+        @foreach ($rows as $a)
+          <div class="col-12 col-md-6 col-lg-4">
+            @include('partials.recipe_card', ['a' => $a, 'headingTag' => 'h2'])
+          </div>
+        @endforeach
+      </div>
+      {!! Nusantara::paginationLinks($page, $pages, $query) !!}
+    @else
+      <div class="empty-state np-card">
+        <i class="fa-solid fa-bowl-food" aria-hidden="true"></i>
+        <p class="h5 text-body">Tidak ada resep yang cocok.</p>
+        <p class="mb-3">Coba kata kunci lain atau hapus filter daerah dan jenis.</p>
+        <a class="btn btn-outline-np" href="{{ route('articles.index') }}">Tampilkan semua resep</a>
+      </div>
+    @endif
+  </div>
 </div>
 @endsection

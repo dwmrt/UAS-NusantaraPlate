@@ -14,6 +14,14 @@ class NusantaraPlateTest extends TestCase
             $res->assertStatus(200);
         }
 
+        $this->get('/resep')
+            ->assertStatus(200)
+            ->assertSee('data-skeleton-grid="recipe"', false);
+
+        $this->get('/galeri')
+            ->assertStatus(200)
+            ->assertSee('data-skeleton-grid="gallery"', false);
+
         $this->get('/peta-rasa')
             ->assertStatus(200)
             ->assertSee('id="petaIndonesiaSvg"', false)
