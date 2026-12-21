@@ -638,16 +638,70 @@
     });
   }
 
-  /* ---------------- Kalkulator porsi ---------------- */
+  /* ---------------- Kalkulator porsi (tanpa desimal, ramah dapur) ---------------- */
   const porsi = document.getElementById('porsiInput');
   if (porsi) {
     const base = +porsi.dataset.base;
     const items = document.querySelectorAll('.ingredient-list [data-text]');
     const parseQty = s => {
+      const mixed = s.match(/^(\d+)\s+(\d+)\/(\d+)$/);
+      if (mixed) return +mixed[1] + (+mixed[2] / +mixed[3]);
       if (s.includes('/')) { const [a, b] = s.split('/'); return +a / +b; }
       return parseFloat(s.replace(',', '.'));
     };
-    const fmt = n => (Math.round(n * 100) / 100).toString().replace('.', ',');
+    const toQuarterFraction = (val, minQuarter = false) => {
+      let q = Math.round(val * 4);
+      if (minQuarter && q < 1) q = 1;
+      if (q < 1) return '1/4';
+      const whole = Math.floor(q / 4);
+      const rem = q % 4;
+      const frac = rem === 1 ? '1/4' : rem === 2 ? '1/2' : rem === 3 ? '3/4' : '';
+      if (whole && frac) return whole + ' ' + frac;
+      return frac || String(whole);
+    };
+    const toHalfFraction = val => {
+      let h = Math.round(val * 2);
+      if (h < 1) h = 1;
+      const whole = Math.floor(h / 2);
+      const rem = h % 2;
+      if (whole && rem) return whole + ' 1/2';
+      return rem ? '1/2' : String(whole);
+    };
+    const roundWeight = val => {
+      if (val >= 50) return Math.max(5, Math.round(val / 5) * 5);
+      return Math.max(1, Math.round(val));
+    };
+    const formatIngredient = (rawText, factor) => {
+      if (factor === 1) return rawText;
+      const m = rawText.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?)\s+(.*)$/);
+      if (!m) return rawText;
+      const val = parseQty(m[1]) * factor;
+      const rest = m[2];
+
+      let u;
+      if ((u = rest.match(/^(kg|kilogram)\b(.*)/i))) {
+        if (val < 1) return roundWeight(val * 1000) + ' gram' + u[2];
+        return toQuarterFraction(val) + ' ' + u[1] + u[2];
+      }
+      if ((u = rest.match(/^(liter|ltr)\b(.*)/i))) {
+        if (val < 1) return roundWeight(val * 1000) + ' ml' + u[2];
+        return toQuarterFraction(val) + ' ' + u[1] + u[2];
+      }
+      if ((u = rest.match(/^(gram|gr|g|ml)\b(.*)/i))) {
+        return roundWeight(val) + ' ' + u[1] + u[2];
+      }
+      if ((u = rest.match(/^(sendok makan|sdm)\b(.*)/i))) {
+        if (val < 0.5) return toQuarterFraction(val * 3, true) + ' sendok teh' + u[2];
+        return toQuarterFraction(val, true) + ' ' + u[1] + u[2];
+      }
+      if ((u = rest.match(/^(sendok teh|sdt)\b(.*)/i))) {
+        return toQuarterFraction(val, true) + ' ' + u[1] + u[2];
+      }
+      if ((u = rest.match(/^(ekor|ikat)\b(.*)/i))) {
+        return toHalfFraction(val) + ' ' + u[1] + u[2];
+      }
+      return Math.max(1, Math.round(val)) + ' ' + rest;
+    };
     const render = () => {
       let n = parseInt(porsi.value, 10);
       if (!n || n < 1) n = 1;
@@ -655,10 +709,8 @@
       porsi.value = n;
       const k = n / base;
       items.forEach(li => {
-        const t = li.dataset.text;
-        const m = t.match(/^(\d+(?:[.,]\d+)?(?:\/\d+)?)(\s.*)$/);
         const target = li.querySelector('.ingredient-text') || li.querySelector('span');
-        if (target) target.textContent = m ? fmt(parseQty(m[1]) * k) + m[2] : t;
+        if (target) target.textContent = formatIngredient(li.dataset.text, k);
       });
     };
     document.querySelectorAll('[data-porsi]').forEach(b => b.addEventListener('click', () => {
