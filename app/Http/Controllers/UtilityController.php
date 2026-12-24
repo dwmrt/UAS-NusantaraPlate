@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\CaptchaService;
 use App\Services\NusantaraValidator;
+use App\Services\UploadService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -28,14 +29,30 @@ class UtilityController extends Controller
         $png = CaptchaService::renderPng($forceNew);
 
         if ($png === null) {
-            return response('Ekstensi GD belum aktif. Lihat README bagian "Mengaktifkan Ekstensi GD".', 500)
-                ->header('Content-Type', 'text/plain; charset=utf-8')
+            $svg = CaptchaService::renderSvg($forceNew);
+            return response($svg, 200)
+                ->header('Content-Type', 'image/svg+xml; charset=utf-8')
                 ->header('Cache-Control', 'no-store, max-age=0');
         }
 
         return response($png, 200)
             ->header('Content-Type', 'image/png')
             ->header('Cache-Control', 'no-store, max-age=0');
+    }
+
+    public function serveMedia(string $folder, string $file)
+    {
+        $row = UploadService::fetch($folder, $file);
+        if (!$row) {
+            return redirect()->route('placeholder', [
+                'avatar' => $folder === 'profil' ? 1 : 0,
+                't'      => 'Nusantara Plate',
+            ]);
+        }
+
+        return response($row->content, 200)
+            ->header('Content-Type', $row->mime)
+            ->header('Cache-Control', 'public, max-age=86400');
     }
 
     public function placeholder(Request $request)

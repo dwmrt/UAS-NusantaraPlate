@@ -32,6 +32,10 @@ Route::get('/api/cek.php', [UtilityController::class, 'checkUnique']);
 Route::get('/api/captcha', [UtilityController::class, 'captchaImage'])->name('api.captcha');
 Route::get('/api/captcha_img.php', [UtilityController::class, 'captchaImage']);
 Route::get('/placeholder', [UtilityController::class, 'placeholder'])->name('placeholder');
+Route::get('/media/{folder}/{file}', [UtilityController::class, 'serveMedia'])
+    ->whereIn('folder', ['artikel', 'galeri', 'profil'])
+    ->where('file', '[\w.-]+')
+    ->name('media.show');
 
 // Area Kontributor (User Login)
 Route::prefix('user')->name('user.')->middleware('np.auth')->group(function () {

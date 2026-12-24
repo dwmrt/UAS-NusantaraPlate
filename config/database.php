@@ -58,7 +58,30 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+                PDO::MYSQL_ATTR_SSL_CA => (function () {
+                    $explicit = env('MYSQL_ATTR_SSL_CA');
+                    if ($explicit && is_file($explicit)) {
+                        return $explicit;
+                    }
+                    $isCloud = (string) env('DB_PORT', '3306') === '4000'
+                        || !empty($_ENV['VERCEL'])
+                        || !empty($_SERVER['VERCEL'])
+                        || getenv('VERCEL') !== false;
+                    if (!$isCloud) {
+                        return $explicit;
+                    }
+                    foreach ([
+                        '/etc/ssl/certs/ca-certificates.crt',
+                        '/etc/pki/tls/certs/ca-bundle.crt',
+                        '/etc/ssl/certs/ca-bundle.crt',
+                        ini_get('openssl.cafile') ?: '',
+                    ] as $candidate) {
+                        if ($candidate && is_file($candidate)) {
+                            return $candidate;
+                        }
+                    }
+                    return $explicit;
+                })(),
             ]) : [],
         ],
 
@@ -78,7 +101,30 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+                PDO::MYSQL_ATTR_SSL_CA => (function () {
+                    $explicit = env('MYSQL_ATTR_SSL_CA');
+                    if ($explicit && is_file($explicit)) {
+                        return $explicit;
+                    }
+                    $isCloud = (string) env('DB_PORT', '3306') === '4000'
+                        || !empty($_ENV['VERCEL'])
+                        || !empty($_SERVER['VERCEL'])
+                        || getenv('VERCEL') !== false;
+                    if (!$isCloud) {
+                        return $explicit;
+                    }
+                    foreach ([
+                        '/etc/ssl/certs/ca-certificates.crt',
+                        '/etc/pki/tls/certs/ca-bundle.crt',
+                        '/etc/ssl/certs/ca-bundle.crt',
+                        ini_get('openssl.cafile') ?: '',
+                    ] as $candidate) {
+                        if ($candidate && is_file($candidate)) {
+                            return $candidate;
+                        }
+                    }
+                    return $explicit;
+                })(),
             ]) : [],
         ],
 

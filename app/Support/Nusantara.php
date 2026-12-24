@@ -37,6 +37,9 @@ class Nusantara
         if ($file && is_file(public_path("uploads/$folder/$file"))) {
             return asset("uploads/$folder/" . rawurlencode($file));
         }
+        if ($file && \App\Services\UploadService::usesDatabaseStorage()) {
+            return route('media.show', ['folder' => $folder, 'file' => $file]);
+        }
         return route('placeholder', ['t' => $label ?: 'Nusantara Plate']);
     }
 
@@ -45,12 +48,21 @@ class Nusantara
         if ($file && is_file(public_path("uploads/profil/$file"))) {
             return asset('uploads/profil/' . rawurlencode($file));
         }
+        if ($file && \App\Services\UploadService::usesDatabaseStorage()) {
+            return route('media.show', ['folder' => 'profil', 'file' => $file]);
+        }
         return route('placeholder', ['avatar' => 1, 't' => $nama ?: 'N P']);
     }
 
     public static function hasPhoto(?string $file): bool
     {
-        return (bool) ($file && is_file(public_path('uploads/profil/' . $file)));
+        if (!$file) {
+            return false;
+        }
+        if (is_file(public_path('uploads/profil/' . $file))) {
+            return true;
+        }
+        return \App\Services\UploadService::usesDatabaseStorage();
     }
 
     public static function statusBadge(string $status): string
