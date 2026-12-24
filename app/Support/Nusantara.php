@@ -32,12 +32,38 @@ class Nusantara
         return array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $text)), 'strlen'));
     }
 
+    private const BUNDLED_UPLOADS = [
+        'artikel' => [
+            'coto-makassar.jpg', 'es-dawet-ayu.jpg', 'getuk-pisang.jpg', 'gudeg.jpg',
+            'karedok-sunda.jpg', 'papeda-kuah-kuning.jpg', 'pempek.jpg', 'rawon.jpg',
+            'rendang.jpg', 'sambal-matah.jpg', 'soto-lamongan.jpg', 'tahu-takwa.jpg',
+        ],
+        'galeri' => [
+            'es-dawet-ayu.jpg', 'getuk-pisang.jpg', 'gudeg-kendil.jpg', 'karedok-sunda.jpg',
+            'papeda-kuah-kuning.jpg', 'pempek-lenjer.jpg', 'rawon-setan.jpg', 'rendang-lebaran.jpg',
+            'sambal-matah.jpg', 'soto-lamongan.jpg', 'tahu-takwa-goreng.jpg',
+        ],
+        'profil' => [
+            'avatar-elise.jpg',
+        ],
+    ];
+
+    private static function isBundledUpload(string $folder, string $file): bool
+    {
+        return in_array($file, self::BUNDLED_UPLOADS[$folder] ?? [], true);
+    }
+
+    private static function isDynamicUploadName(string $file): bool
+    {
+        return (bool) preg_match('/^\d{14}_[a-f0-9]{16}\.(jpg|png)$/i', $file);
+    }
+
     public static function imgSrc(?string $file, string $folder, string $label = ''): string
     {
-        if ($file && is_file(public_path("uploads/$folder/$file"))) {
+        if ($file && (is_file(public_path("uploads/$folder/$file")) || self::isBundledUpload($folder, $file))) {
             return asset("uploads/$folder/" . rawurlencode($file));
         }
-        if ($file && \App\Services\UploadService::usesDatabaseStorage()) {
+        if ($file && \App\Services\UploadService::usesDatabaseStorage() && self::isDynamicUploadName($file)) {
             return route('media.show', ['folder' => $folder, 'file' => $file, 't' => $label ?: 'Nusantara Plate']);
         }
         return route('placeholder', ['t' => $label ?: 'Nusantara Plate']);
@@ -45,10 +71,10 @@ class Nusantara
 
     public static function avatarSrc(?string $file, string $nama): string
     {
-        if ($file && is_file(public_path("uploads/profil/$file"))) {
+        if ($file && (is_file(public_path("uploads/profil/$file")) || self::isBundledUpload('profil', $file))) {
             return asset('uploads/profil/' . rawurlencode($file));
         }
-        if ($file && \App\Services\UploadService::usesDatabaseStorage()) {
+        if ($file && \App\Services\UploadService::usesDatabaseStorage() && self::isDynamicUploadName($file)) {
             return route('media.show', ['folder' => 'profil', 'file' => $file, 't' => $nama ?: 'N P']);
         }
         return route('placeholder', ['avatar' => 1, 't' => $nama ?: 'N P']);
@@ -59,10 +85,10 @@ class Nusantara
         if (!$file) {
             return false;
         }
-        if (is_file(public_path('uploads/profil/' . $file))) {
+        if (is_file(public_path('uploads/profil/' . $file)) || self::isBundledUpload('profil', $file)) {
             return true;
         }
-        return \App\Services\UploadService::usesDatabaseStorage();
+        return \App\Services\UploadService::usesDatabaseStorage() && self::isDynamicUploadName($file);
     }
 
     public static function statusBadge(string $status): string
