@@ -40,13 +40,13 @@ class UtilityController extends Controller
             ->header('Cache-Control', 'no-store, max-age=0');
     }
 
-    public function serveMedia(string $folder, string $file)
+    public function serveMedia(Request $request, string $folder, string $file)
     {
         $row = UploadService::fetch($folder, $file);
         if (!$row) {
             return redirect()->route('placeholder', [
                 'avatar' => $folder === 'profil' ? 1 : 0,
-                't'      => 'Nusantara Plate',
+                't'      => (string) $request->query('t', 'Nusantara Plate'),
             ]);
         }
 

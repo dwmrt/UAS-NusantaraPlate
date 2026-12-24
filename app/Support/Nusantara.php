@@ -38,7 +38,7 @@ class Nusantara
             return asset("uploads/$folder/" . rawurlencode($file));
         }
         if ($file && \App\Services\UploadService::usesDatabaseStorage()) {
-            return route('media.show', ['folder' => $folder, 'file' => $file]);
+            return route('media.show', ['folder' => $folder, 'file' => $file, 't' => $label ?: 'Nusantara Plate']);
         }
         return route('placeholder', ['t' => $label ?: 'Nusantara Plate']);
     }
@@ -49,7 +49,7 @@ class Nusantara
             return asset('uploads/profil/' . rawurlencode($file));
         }
         if ($file && \App\Services\UploadService::usesDatabaseStorage()) {
-            return route('media.show', ['folder' => 'profil', 'file' => $file]);
+            return route('media.show', ['folder' => 'profil', 'file' => $file, 't' => $nama ?: 'N P']);
         }
         return route('placeholder', ['avatar' => 1, 't' => $nama ?: 'N P']);
     }

@@ -4,6 +4,7 @@
 /public/storage
 /public/uploads/profil/*
 !/public/uploads/profil/.gitkeep
+!/public/uploads/profil/avatar-*.jpg
 /storage/*.key
 /storage/pail
 /vendor
