@@ -27,9 +27,11 @@ Route::post('/register', [AuthController::class, 'register'])->name('register.po
 Route::match(['get', 'post'], '/logout', [AuthController::class, 'logout'])->name('logout');
 
 // API & Utilitas (Captcha, Cek Unik, Placeholder SVG)
-Route::get('/api/cek', [UtilityController::class, 'checkUnique'])->name('api.check');
+Route::get('/cek-unik', [UtilityController::class, 'checkUnique'])->name('api.check');
+Route::get('/api/cek', [UtilityController::class, 'checkUnique']);
 Route::get('/api/cek.php', [UtilityController::class, 'checkUnique']);
-Route::get('/api/captcha', [UtilityController::class, 'captchaImage'])->name('api.captcha');
+Route::get('/captcha-img', [UtilityController::class, 'captchaImage'])->name('api.captcha');
+Route::get('/api/captcha', [UtilityController::class, 'captchaImage']);
 Route::get('/api/captcha_img.php', [UtilityController::class, 'captchaImage']);
 Route::get('/placeholder', [UtilityController::class, 'placeholder'])->name('placeholder');
 Route::get('/media/{folder}/{file}', [UtilityController::class, 'serveMedia'])

@@ -38,7 +38,12 @@ class CaptchaService
         }
         $code = (string) Session::get('captcha_display');
 
-        if (!function_exists('imagettftext')) {
+        if (
+            !empty($_ENV['VERCEL'])
+            || !empty($_SERVER['VERCEL'])
+            || getenv('VERCEL') !== false
+            || !function_exists('imagettftext')
+        ) {
             return null;
         }
 
@@ -48,7 +53,11 @@ class CaptchaService
         $w = 1050;
         $h = 420;
         $font = resource_path('fonts/DejaVuSerif-Bold.ttf');
+        if (!is_file($font)) {
+            return null;
+        }
 
+        try {
         $src = imagecreatetruecolor($w, $h);
         $white = imagecolorallocate($src, 255, 255, 255);
         $ink = imagecolorallocate($src, 46, 31, 26); // Kopi Tubruk
@@ -117,6 +126,9 @@ class CaptchaService
         imagedestroy($out);
 
         return $png ?: null;
+        } catch (\Throwable) {
+            return null;
+        }
     }
 
     public static function renderSvg(bool $forceNew = false): string

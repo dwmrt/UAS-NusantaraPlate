@@ -521,7 +521,7 @@
     el.addEventListener('blur', () => {
       const v = el.value.trim();
       if (!v || el.classList.contains('is-invalid')) return;
-      fetch(window.NP_BASE + '/api/cek?field=' + encodeURIComponent(el.name) + '&value=' + encodeURIComponent(v) + (el.dataset.except ? '&except=' + el.dataset.except : ''))
+      fetch(window.NP_BASE + '/cek-unik?field=' + encodeURIComponent(el.name) + '&value=' + encodeURIComponent(v) + (el.dataset.except ? '&except=' + el.dataset.except : ''))
         .then(r => r.json())
         .then(d => {
           el.dataset.taken = d.taken ? '1' : '0';
@@ -549,7 +549,7 @@
         btn.disabled = false;
         setError(input, 'Gambar kode gagal dimuat. Muat ulang halaman untuk mendapatkan kode lain.');
       };
-      img.src = window.NP_BASE + '/api/captcha?baru=1&t=' + Date.now();
+      img.src = window.NP_BASE + '/captcha-img?baru=1&t=' + Date.now();
     });
   });
 
