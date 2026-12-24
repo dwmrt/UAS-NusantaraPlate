@@ -1,4 +1,11 @@
+# Lindungi file sensitif di root shared hosting
+<FilesMatch "^(\.env|composer\.(json|lock)|database(_hosting)?\.sql|phpunit\.xml)$">
+    Require all denied
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    RewriteRule ^(\.git|storage|vendor|database|app|bootstrap|config|resources|routes|tests)(/|$) - [F,L,NC]
+    RewriteCond %{REQUEST_URI} !^/public/
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>

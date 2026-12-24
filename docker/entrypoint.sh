@@ -1,25 +1,25 @@
 #!/usr/bin/env bash
 set -e
 
-PORT="${PORT:-10000}"
+mkdir -p /tmp/apache2 \
+    storage/framework/sessions \
+    storage/framework/views \
+    storage/framework/cache/data \
+    storage/logs \
+    bootstrap/cache \
+    public/uploads/artikel \
+    public/uploads/galeri \
+    public/uploads/profil
 
-# Sesuaikan port Apache dengan variabel PORT dari Render
-sed -ri "s/Listen [0-9]+/Listen ${PORT}/g" /etc/apache2/ports.conf
-sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${PORT}>/g" /etc/apache2/sites-available/000-default.conf
-
-# Pastikan direktori writable tersedia dan dimiliki www-data
-mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache/data storage/logs bootstrap/cache public/uploads/artikel public/uploads/galeri public/uploads/profil
-chown -R www-data:www-data storage bootstrap/cache public/uploads
-
-# Bersihkan cache lama
+# Bersihkan cache lama sebelum menerapkan env dari Hugging Face Secrets
 php artisan config:clear || true
 php artisan route:clear || true
 php artisan view:clear || true
 
-# Jalankan migrasi & seeder demo secara idempoten (jika DB_HOST sudah diisi)
+# Jalankan migrasi & seeder demo secara idempoten bila DB_HOST sudah dikonfigurasi
 if [ -n "${DB_HOST:-}" ] && [ "${DB_HOST}" != "127.0.0.1" ]; then
     echo "[NusantaraPlate] Menjalankan migrate --seed --force..."
-    php artisan migrate --seed --force || echo "[NusantaraPlate] Peringatan: migrate gagal, periksa variabel DB_* di Render."
+    php artisan migrate --seed --force || echo "[NusantaraPlate] Peringatan: migrate gagal, periksa Secrets DB_* di Hugging Face Space."
 fi
 
 php artisan config:cache || true
