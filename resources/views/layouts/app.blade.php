@@ -172,7 +172,7 @@
       </div>
     </div>
     <hr class="footer-rule">
-    <p class="footer-muted small mb-0">&copy; {{ date('Y') }} Nusantara Plate · Proyek UAS Pemrograman Web.</p>
+    <p class="footer-muted small mb-0">&copy; {{ date('Y') }} Nusantara Plate.</p>
   </div>
 </footer>
 

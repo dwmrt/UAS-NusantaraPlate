@@ -18,11 +18,13 @@ class AuthController extends Controller
     {
         $minutes = (int) config('nusantara.login_lock_minutes', 15);
         $r = DB::selectOne(
-            "SELECT COUNT(*) n, MAX(attempted_at) last FROM login_attempts
+            "SELECT COUNT(*) n,
+                    TIMESTAMPDIFF(SECOND, NOW(), DATE_ADD(MAX(attempted_at), INTERVAL $minutes MINUTE)) AS sisa
+             FROM login_attempts
              WHERE (email = ? OR ip = ?) AND attempted_at > (NOW() - INTERVAL $minutes MINUTE)",
             [$email, $ip]
         );
-        $sisa = ($r && $r->last) ? (strtotime($r->last) + $minutes * 60 - time()) : 0;
+        $sisa = ($r && $r->sisa !== null) ? (int) $r->sisa : 0;
         return [(int) ($r->n ?? 0), max(0, $sisa)];
     }
 
