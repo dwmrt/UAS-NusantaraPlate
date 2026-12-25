@@ -1,6 +1,7 @@
 {
   "version": 2,
   "framework": null,
+  "regions": ["sin1"],
   "installCommand": "echo skip-npm",
   "buildCommand": "echo skip-vite",
   "outputDirectory": "public",

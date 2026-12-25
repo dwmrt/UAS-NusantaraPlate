@@ -274,28 +274,42 @@
     });
 
     const openCropper = (input, rawFile, initState) => {
-      if (st.rawUrl) URL.revokeObjectURL(st.rawUrl);
+      if (st.rawUrl) { URL.revokeObjectURL(st.rawUrl); st.rawUrl = null; }
       st.input = input;
       st.rawFile = rawFile;
       st.applied = false;
-      st.rawUrl = URL.createObjectURL(rawFile);
-      const img = new Image();
-      img.onload = () => {
-        st.img = img;
-        st.zoom = initState ? initState.zoom : 1;
-        st.ox = initState ? initState.ox : 0;
-        st.oy = initState ? initState.oy : 0;
-        st.rot = initState ? initState.rot : 0;
-        zoomRange.value = st.zoom.toFixed(2);
-        if (modal) modal.show();
-      };
-      img.onerror = () => {
-        URL.revokeObjectURL(st.rawUrl);
-        st.rawUrl = null;
-        setError(input, 'File gambar tidak dapat dibaca. Pilih foto JPG atau PNG lain.');
+      const failRead = () => {
+        if (st.rawUrl) { URL.revokeObjectURL(st.rawUrl); st.rawUrl = null; }
+        setError(input, 'File gambar tidak dapat dibaca (pastikan bukan file rusak atau format HEIC). Pilih foto JPG, PNG, atau WebP lain.');
         input.value = '';
       };
-      img.src = st.rawUrl;
+      const loadIntoImg = src => {
+        const img = new Image();
+        img.onload = () => {
+          if (!img.naturalWidth || !img.naturalHeight) { failRead(); return; }
+          st.img = img;
+          st.zoom = initState ? initState.zoom : 1;
+          st.ox = initState ? initState.ox : 0;
+          st.oy = initState ? initState.oy : 0;
+          st.rot = initState ? initState.rot : 0;
+          zoomRange.value = st.zoom.toFixed(2);
+          if (modal) modal.show();
+        };
+        img.onerror = failRead;
+        img.src = src;
+      };
+      if (window.FileReader) {
+        const reader = new FileReader();
+        reader.onload = () => loadIntoImg(reader.result);
+        reader.onerror = () => {
+          st.rawUrl = URL.createObjectURL(rawFile);
+          loadIntoImg(st.rawUrl);
+        };
+        reader.readAsDataURL(rawFile);
+      } else {
+        st.rawUrl = URL.createObjectURL(rawFile);
+        loadIntoImg(st.rawUrl);
+      }
     };
 
     applyBtn.addEventListener('click', () => {
@@ -429,8 +443,10 @@
           setError(input, '');
           return;
         }
-        if (!['image/jpeg', 'image/png'].includes(f.type) || !/\.(jpe?g|png)$/i.test(f.name)) {
-          setError(input, 'Format foto harus JPG atau PNG.');
+        const okMime = !f.type || ['image/jpeg', 'image/png', 'image/webp'].includes(f.type);
+        const okExt = /\.(jpe?g|png|webp)$/i.test(f.name);
+        if (!okMime || !okExt) {
+          setError(input, 'Format foto harus JPG, PNG, atau WebP.');
           return;
         }
         if (f.size > MAX_RAW_BYTES) {

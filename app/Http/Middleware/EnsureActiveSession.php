@@ -23,14 +23,12 @@ class EnsureActiveSession
                 Nusantara::flash('warning', 'Sesi Anda berakhir karena tidak ada aktivitas selama 30 menit. Silakan login kembali.');
             } else {
                 $request->session()->put('last_activity', time());
-                $user = Auth::user()->fresh();
+                $user = Auth::user();
                 if (!$user || $user->status !== 'aktif') {
                     Auth::logout();
                     $request->session()->invalidate();
                     $request->session()->regenerateToken();
                     Nusantara::flash('danger', 'Akun Anda telah dinonaktifkan oleh admin.');
-                } else {
-                    Auth::setUser($user);
                 }
             }
         }

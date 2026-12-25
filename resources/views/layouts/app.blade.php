@@ -190,7 +190,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
-<script src="{{ asset('assets/js/app.js') }}?v=13"></script>
+<script src="{{ asset('assets/js/app.js') }}?v=14"></script>
 <script src="{{ asset('assets/js/motion.js') }}?v=2"></script>
 @stack('scripts')
 </body>

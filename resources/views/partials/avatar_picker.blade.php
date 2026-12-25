@@ -31,10 +31,10 @@
   </div>
   <div class="avatar-picker-info">
     <p class="mb-1 text-muted-np">Klik foto atau ikon pensil untuk mengganti foto profil.</p>
-    <p class="mb-0 small text-muted-np">(JPG/PNG, maks. 2 MB)</p>
+    <p class="mb-0 small text-muted-np">(JPG/PNG/WebP, otomatis dipotong 1:1)</p>
   </div>
 </div>
-<input class="visually-hidden{{ isset($errorsMap['foto']) ? ' is-invalid' : '' }}" id="foto" name="foto" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-preview="#fotoPreview" data-crop="avatar">
+<input class="visually-hidden{{ isset($errorsMap['foto']) ? ' is-invalid' : '' }}" id="foto" name="foto" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" data-preview="#fotoPreview" data-crop="avatar">
 @if ($allowDelete)
   <input type="hidden" id="hapus_foto" name="hapus_foto" value="0">
 @endif
